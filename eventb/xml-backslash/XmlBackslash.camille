@@ -1,0 +1,16 @@
+context XmlBackslash /* Shallow context for clause 6.1.5. TextValue is the set of vcard:TextValue individuals. Phase is machine state and is not a gUFO class. The character replacement is not a formula of this context. hasDataValue stays a link in the card module. */
+
+sets
+  TextValue /* Individuals of a text value. The class stays in the card module. */
+  Phase /* Backslash spelling. Not an OWL class. */
+
+constants
+  xmlText /* Text values of an XML property being written. */
+  pending
+  backslashEscaped
+
+axioms
+  @xmlSubset xmlText⊆TextValue /* The escape guard quantifies over text of an XML property. */
+  @phases partition(Phase,{pending},{backslashEscaped}) /* Backslashes are not yet doubled, or they have been doubled. */
+
+end

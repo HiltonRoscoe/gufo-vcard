@@ -1,0 +1,35 @@
+machine PreserveXml_flag /* Superposition refinement. phase is retained. keptXml records that an XML property was kept. The gluing invariant is phase = preserved exactly when keptXml is TRUE. The propagation guard is unchanged. */
+
+refines PreserveXml
+
+sees XmlPreserve
+
+variables
+  phase /* Retained from PreserveXml. */
+  keptXml /* An XML property was kept. Not the element it is read as. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_kept keptXml∈BOOL
+  @glue phase=preserved⇔keptXml=TRUE /* Gluing invariant. Preserved is exactly a completed keep. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_kept keptXml ≔ FALSE
+  end
+
+  event preserve /* Same propagation guard as the abstract event, and record the keep. */
+  refines preserve
+  any property
+  where
+  @grd_phase phase=pending
+  @grd_property property∈XmlProperty
+  @grd_propagated property∈propagated
+  then
+  @act_phase phase ≔ preserved
+  @act_kept keptXml ≔ TRUE
+  end
+
+end

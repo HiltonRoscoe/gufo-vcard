@@ -1,0 +1,35 @@
+machine EscapeNewline_flag /* Superposition refinement. phase is retained. escapedNewline records that newlines were escaped. The gluing invariant is phase = newlineEscaped exactly when escapedNewline is TRUE. The ready guard is unchanged. */
+
+refines EscapeNewline
+
+sees XmlNewline
+
+variables
+  phase /* Retained from EscapeNewline. */
+  escapedNewline /* Newlines were escaped. Not a second text value. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_escaped escapedNewline∈BOOL
+  @glue phase=newlineEscaped⇔escapedNewline=TRUE /* Gluing invariant. Escaped newlines are exactly a completed replacement. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_escaped escapedNewline ≔ FALSE
+  end
+
+  event escapeNewline /* Same ready guard as the abstract event, and record the replacement. */
+  refines escapeNewline
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈TextValue
+  @grd_ready text∈ready
+  then
+  @act_phase phase ≔ newlineEscaped
+  @act_escaped escapedNewline ≔ TRUE
+  end
+
+end

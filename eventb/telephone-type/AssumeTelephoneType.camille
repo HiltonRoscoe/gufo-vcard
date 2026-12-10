@@ -1,0 +1,27 @@
+machine AssumeTelephoneType /* Abstract machine for clause 6.4.1. assume reads a telephone that has no TYPE as voice. A URI value and an extra IMPP property have no event. voice is not a second class. */
+
+sees TelephoneType
+
+variables
+  phase /* Whether an absent TYPE has been read. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event assume /* Read an absent TYPE as voice. Clause 6.4.1. */
+  any phone
+  where
+  @grd_phase phase=pending
+  @grd_phone phone∈Telephone
+  @grd_absent phone∈absentType
+  then
+  @act_phase phase ≔ voice
+  end
+
+end

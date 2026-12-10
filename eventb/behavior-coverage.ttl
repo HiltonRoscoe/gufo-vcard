@@ -1,0 +1,1149 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix vcard: <https://hiltonroscoe.com/ns/gufo/vcard#> .
+
+# Event-B coverage for RFC 6350. Not part of the reasoned ontology.
+# The card module does not import this document or the vocabulary.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#.
+
+<https://hiltonroscoe.com/ns/gufo/vcard#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "vCard Event-B coverage"@en ;
+    rdfs:comment "Camille developments for the transitions whose closure document is the card module. A clause with no closure document is recorded. The card module does not import this registry."@en .
+
+vcard:EventB-kind-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "context" ;
+    ebcov:subject vcard:VCard ;
+    ebcov:rodinComponent "KindDefault.buc" ;
+    ebcov:rodinElement "VCard" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#VCard; class: Transition; claim: card∈VCard. Carrier set of the cards an absent KIND is read on."@en ;
+    rdfs:label "vCard carrier for an absent KIND"@en .
+
+vcard:EventB-kind-absent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "context" ;
+    ebcov:subject vcard:VCard ;
+    ebcov:rodinComponent "KindDefault.buc" ;
+    ebcov:rodinElement "absentKind" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#VCard; class: Transition; claim: card∈absentKind. Subset of cards that have no KIND property."@en ;
+    rdfs:label "absent KIND subset"@en .
+
+vcard:EventB-kind-tokens a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "context" ;
+    ebcov:subject vcard:KindValue ;
+    ebcov:rodinComponent "KindDefault.buc" ;
+    ebcov:rodinElement "individualKind" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#KindValue; class: Transition; claim: the four defined tokens and no other. The defined kind tokens are copied. The set is not closed."@en ;
+    rdfs:label "defined kind tokens"@en .
+
+vcard:EventB-kind-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "KindDefault.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or assumed. Enumerated machine state. Not a gUFO class."@en ;
+    rdfs:label "kind-reading phase"@en .
+
+vcard:EventB-kind-assume a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject vcard:VCard ;
+    ebcov:rodinComponent "AssumeKind.bum" ;
+    ebcov:rodinElement "assume" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "card∈VCard" ;
+    ebcov:guard "card∈absentKind" ;
+    ebcov:action "phase ≔ assumed" ;
+    ebcov:action "kind ≔ individualKind" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#VCard; class: Transition; claim: phase=pending and card∈absentKind, then phase ≔ assumed and kind ≔ individualKind. A card with no KIND is read as the individual token. The card is not reclassified as an individual card."@en ;
+    rdfs:label "assume individual kind"@en .
+
+vcard:EventB-kind-assume-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject vcard:VCard ;
+    ebcov:rodinComponent "AssumeKind_flag.bum" ;
+    ebcov:rodinElement "assume" ;
+    ebcov:refines "assume" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "card∈VCard" ;
+    ebcov:guard "card∈absentKind" ;
+    ebcov:action "phase ≔ assumed" ;
+    ebcov:action "kind ≔ individualKind" ;
+    ebcov:action "tookKind ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#VCard; class: Transition; claim: phase=pending and card∈absentKind, then phase ≔ assumed and kind ≔ individualKind and tookKind ≔ TRUE. The concrete reading records that an absent KIND was read. The absent-KIND guard is not weakened."@en ;
+    rdfs:label "assume individual kind refinement"@en .
+
+vcard:EventB-kind-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject vcard:VCard ;
+    ebcov:rodinComponent "AssumeKind_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#VCard; class: Transition; claim: phase=assumed exactly when tookKind is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "kind-reading gluing invariant"@en .
+
+vcard:EventB-kind-took a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssumeKind_flag.bum" ;
+    ebcov:rodinElement "tookKind" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: tookKind records a completed reading. The flag is machine state. It is not an individual card."@en ;
+    rdfs:label "tookKind flag"@en .
+
+vcard:EventB-kind-unknown a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject vcard:VCard ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#VCard; class: Undetermined; claim: unresolved. An unrecognized kind is a neutral treatment that usually reads as individual, and a MEMBER property may instead be read as a group. Clause 6.1.4 does not choose one after-state."@en ;
+    rdfs:label "unrecognized kind left unresolved"@en .
+
+vcard:EventB-kind-registration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A registration document for a new kind must say which properties apply. Clause 6.1.4 does not choose those properties."@en ;
+    rdfs:label "kind registration left unresolved"@en .
+
+vcard:EventB-kind-open a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:KindValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#KindValue; class: Classification; claim: enumeration. The four defined tokens are distinct kind values and the set stays open. The enumeration is not a phase."@en ;
+    rdfs:label "kind tokens left in OWL"@en .
+
+vcard:EventB-kind-cardinality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:KindProperty ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#KindProperty; class: Classification; claim: cardinality. A card has at most one KIND. The cardinality stays in OWL."@en ;
+    rdfs:label "KIND cardinality left in OWL"@en .
+
+vcard:EventB-tel-carrier a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.1" ;
+    ebcov:status "context" ;
+    ebcov:subject vcard:Telephone ;
+    ebcov:rodinComponent "TelephoneType.buc" ;
+    ebcov:rodinElement "Telephone" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Telephone; class: Transition; claim: phone∈Telephone. Carrier set of the telephone properties an absent TYPE is read on."@en ;
+    rdfs:label "telephone carrier"@en .
+
+vcard:EventB-tel-absent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.1" ;
+    ebcov:status "context" ;
+    ebcov:subject vcard:Telephone ;
+    ebcov:rodinComponent "TelephoneType.buc" ;
+    ebcov:rodinElement "absentType" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Telephone; class: Transition; claim: phone∈absentType. Subset of telephone properties that have no TYPE parameter."@en ;
+    rdfs:label "absent TYPE subset"@en .
+
+vcard:EventB-tel-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TelephoneType.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or voice. Enumerated machine state. voice is not a gUFO class."@en ;
+    rdfs:label "telephone TYPE phase"@en .
+
+vcard:EventB-tel-assume a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject vcard:Telephone ;
+    ebcov:rodinComponent "AssumeTelephoneType.bum" ;
+    ebcov:rodinElement "assume" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "phone∈Telephone" ;
+    ebcov:guard "phone∈absentType" ;
+    ebcov:action "phase ≔ voice" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Telephone; class: Transition; claim: phase=pending and phone∈absentType, then phase ≔ voice. A telephone with no TYPE is read as voice."@en ;
+    rdfs:label "assume voice type"@en .
+
+vcard:EventB-tel-assume-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject vcard:Telephone ;
+    ebcov:rodinComponent "AssumeTelephoneType_flag.bum" ;
+    ebcov:rodinElement "assume" ;
+    ebcov:refines "assume" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "phone∈Telephone" ;
+    ebcov:guard "phone∈absentType" ;
+    ebcov:action "phase ≔ voice" ;
+    ebcov:action "tookVoice ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Telephone; class: Transition; claim: phase=pending and phone∈absentType, then phase ≔ voice and tookVoice ≔ TRUE. The concrete reading records that an absent TYPE was read. The absent-TYPE guard is not weakened."@en ;
+    rdfs:label "assume voice type refinement"@en .
+
+vcard:EventB-tel-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject vcard:Telephone ;
+    ebcov:rodinComponent "AssumeTelephoneType_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Telephone; class: Transition; claim: phase=voice exactly when tookVoice is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "telephone gluing invariant"@en .
+
+vcard:EventB-tel-took a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssumeTelephoneType_flag.bum" ;
+    ebcov:rodinElement "tookVoice" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: tookVoice records a completed reading. The flag is machine state. It is not a type class."@en ;
+    rdfs:label "tookVoice flag"@en .
+
+vcard:EventB-tel-uri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject vcard:Telephone ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Telephone; class: Undetermined; claim: unresolved. The value should be a URI and may use a scheme other than the telephone scheme. Clause 6.4.1 does not choose one value class."@en ;
+    rdfs:label "telephone value class left unresolved"@en .
+
+vcard:EventB-tel-impp a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject vcard:Telephone ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Telephone; class: Undetermined; claim: unresolved. A telephone URI that can also be instant messaging should also be an instant-messaging property. Clause 6.4.1 does not require that second property."@en ;
+    rdfs:label "telephone instant messaging left unresolved"@en .
+
+vcard:EventB-tel-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Telephone ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Telephone; class: Classification; claim: functional. The value parameter and the value agree. That link stays in OWL."@en ;
+    rdfs:label "telephone value match left in OWL"@en .
+
+vcard:EventB-tel-tokens a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:TypeParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TypeParameter; class: Classification; claim: enumeration. The telephone TYPE tokens include voice and stay open. The set is not a phase."@en ;
+    rdfs:label "telephone TYPE tokens left in OWL"@en .
+
+vcard:EventB-xml-carrier a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "context" ;
+    ebcov:subject vcard:XmlProperty ;
+    ebcov:rodinComponent "XmlPreserve.buc" ;
+    ebcov:rodinElement "XmlProperty" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#XmlProperty; class: Transition; claim: property∈XmlProperty. Carrier set of the XML properties a propagation keeps."@en ;
+    rdfs:label "XML property carrier"@en .
+
+vcard:EventB-xml-propagated a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "context" ;
+    ebcov:subject vcard:XmlProperty ;
+    ebcov:rodinComponent "XmlPreserve.buc" ;
+    ebcov:rodinElement "propagated" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#XmlProperty; class: Transition; claim: property∈propagated. Subset of XML properties of a card being propagated."@en ;
+    rdfs:label "propagated XML subset"@en .
+
+vcard:EventB-xml-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlPreserve.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or preserved. Enumerated machine state. Not a gUFO class."@en ;
+    rdfs:label "XML preservation phase"@en .
+
+vcard:EventB-xml-preserve a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject vcard:XmlProperty ;
+    ebcov:rodinComponent "PreserveXml.bum" ;
+    ebcov:rodinElement "preserve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "property∈XmlProperty" ;
+    ebcov:guard "property∈propagated" ;
+    ebcov:action "phase ≔ preserved" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#XmlProperty; class: Transition; claim: phase=pending and property∈propagated, then phase ≔ preserved. An XML property is kept while its card is propagated. The property is not the element it is read as."@en ;
+    rdfs:label "preserve XML property"@en .
+
+vcard:EventB-xml-preserve-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject vcard:XmlProperty ;
+    ebcov:rodinComponent "PreserveXml_flag.bum" ;
+    ebcov:rodinElement "preserve" ;
+    ebcov:refines "preserve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "property∈XmlProperty" ;
+    ebcov:guard "property∈propagated" ;
+    ebcov:action "phase ≔ preserved" ;
+    ebcov:action "keptXml ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#XmlProperty; class: Transition; claim: phase=pending and property∈propagated, then phase ≔ preserved and keptXml ≔ TRUE. The concrete keep records that the property was kept. The propagation guard is not weakened."@en ;
+    rdfs:label "preserve XML property refinement"@en .
+
+vcard:EventB-xml-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject vcard:XmlProperty ;
+    ebcov:rodinComponent "PreserveXml_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#XmlProperty; class: Transition; claim: phase=preserved exactly when keptXml is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "XML preservation gluing invariant"@en .
+
+vcard:EventB-xml-kept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PreserveXml_flag.bum" ;
+    ebcov:rodinElement "keptXml" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: keptXml records a completed keep. The flag is machine state. It is not the element the property is read as."@en ;
+    rdfs:label "keptXml flag"@en .
+
+vcard:EventB-xml-namespace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:ExtensionXmlElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#ExtensionXmlElement; class: Classification; claim: disjoint. The element names a namespace other than the vCard 4 namespace. That disjointness stays in OWL."@en ;
+    rdfs:label "XML namespace left in OWL"@en .
+
+vcard:EventB-bs-carrier a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "context" ;
+    ebcov:subject vcard:TextValue ;
+    ebcov:rodinComponent "XmlBackslash.buc" ;
+    ebcov:rodinElement "TextValue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TextValue; class: Transition; claim: text∈TextValue. Carrier set of the text whose backslashes are doubled."@en ;
+    rdfs:label "XML text carrier for backslashes"@en .
+
+vcard:EventB-bs-subset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "context" ;
+    ebcov:subject vcard:TextValue ;
+    ebcov:rodinComponent "XmlBackslash.buc" ;
+    ebcov:rodinElement "xmlText" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TextValue; class: Transition; claim: text∈xmlText. Subset of text values of an XML property being written."@en ;
+    rdfs:label "XML text subset"@en .
+
+vcard:EventB-bs-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlBackslash.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or backslashEscaped. Enumerated machine state. Not a gUFO class."@en ;
+    rdfs:label "backslash phase"@en .
+
+vcard:EventB-bs-escape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject vcard:TextValue ;
+    ebcov:rodinComponent "EscapeBackslash.bum" ;
+    ebcov:rodinElement "escapeBackslash" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈TextValue" ;
+    ebcov:guard "text∈xmlText" ;
+    ebcov:action "phase ≔ backslashEscaped" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TextValue; class: Transition; claim: phase=pending and text∈xmlText, then phase ≔ backslashEscaped. Backslashes in an XML property's text are doubled before newlines are escaped. The spelling is not a second text class."@en ;
+    rdfs:label "escape XML backslashes"@en .
+
+vcard:EventB-bs-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject vcard:TextValue ;
+    ebcov:rodinComponent "EscapeBackslash_flag.bum" ;
+    ebcov:rodinElement "escapeBackslash" ;
+    ebcov:refines "escapeBackslash" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈TextValue" ;
+    ebcov:guard "text∈xmlText" ;
+    ebcov:action "phase ≔ backslashEscaped" ;
+    ebcov:action "doubled ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TextValue; class: Transition; claim: phase=pending and text∈xmlText, then phase ≔ backslashEscaped and doubled ≔ TRUE. The concrete replacement records that backslashes were doubled. The XML-text guard is not weakened."@en ;
+    rdfs:label "escape XML backslashes refinement"@en .
+
+vcard:EventB-bs-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject vcard:TextValue ;
+    ebcov:rodinComponent "EscapeBackslash_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TextValue; class: Transition; claim: phase=backslashEscaped exactly when doubled is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "backslash gluing invariant"@en .
+
+vcard:EventB-bs-doubled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EscapeBackslash_flag.bum" ;
+    ebcov:rodinElement "doubled" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: doubled records a completed replacement. The flag is machine state. It is not a second text value."@en ;
+    rdfs:label "doubled flag"@en .
+
+vcard:EventB-nl-carrier a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "context" ;
+    ebcov:subject vcard:TextValue ;
+    ebcov:rodinComponent "XmlNewline.buc" ;
+    ebcov:rodinElement "TextValue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TextValue; class: Transition; claim: text∈TextValue. Carrier set of the text whose newlines are escaped."@en ;
+    rdfs:label "XML text carrier for newlines"@en .
+
+vcard:EventB-nl-ready a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "context" ;
+    ebcov:subject vcard:TextValue ;
+    ebcov:rodinComponent "XmlNewline.buc" ;
+    ebcov:rodinElement "ready" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TextValue; class: Transition; claim: text∈ready. Subset of text whose backslashes are already doubled."@en ;
+    rdfs:label "newline-ready subset"@en .
+
+vcard:EventB-nl-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlNewline.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or newlineEscaped. Enumerated machine state. Not a gUFO class."@en ;
+    rdfs:label "newline phase"@en .
+
+vcard:EventB-nl-escape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject vcard:TextValue ;
+    ebcov:rodinComponent "EscapeNewline.bum" ;
+    ebcov:rodinElement "escapeNewline" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈TextValue" ;
+    ebcov:guard "text∈ready" ;
+    ebcov:action "phase ≔ newlineEscaped" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TextValue; class: Transition; claim: phase=pending and text∈ready, then phase ≔ newlineEscaped. Newlines are escaped only after backslashes have been doubled. The spelling is not a second text class."@en ;
+    rdfs:label "escape XML newlines"@en .
+
+vcard:EventB-nl-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject vcard:TextValue ;
+    ebcov:rodinComponent "EscapeNewline_flag.bum" ;
+    ebcov:rodinElement "escapeNewline" ;
+    ebcov:refines "escapeNewline" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈TextValue" ;
+    ebcov:guard "text∈ready" ;
+    ebcov:action "phase ≔ newlineEscaped" ;
+    ebcov:action "escapedNewline ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TextValue; class: Transition; claim: phase=pending and text∈ready, then phase ≔ newlineEscaped and escapedNewline ≔ TRUE. The concrete replacement records that newlines were escaped. The ready guard is not weakened."@en ;
+    rdfs:label "escape XML newlines refinement"@en .
+
+vcard:EventB-nl-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject vcard:TextValue ;
+    ebcov:rodinComponent "EscapeNewline_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TextValue; class: Transition; claim: phase=newlineEscaped exactly when escapedNewline is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "newline gluing invariant"@en .
+
+vcard:EventB-nl-escaped a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EscapeNewline_flag.bum" ;
+    ebcov:rodinElement "escapedNewline" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: escapedNewline records a completed replacement. The flag is machine state. It is not a second text value."@en ;
+    rdfs:label "escapedNewline flag"@en .
+
+vcard:EventB-xml-fold a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject vcard:TextValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TextValue; class: Undetermined; claim: unresolved. Folding a long XML line does not choose one break. Clause 6.1.5 does not name a single folded spelling."@en ;
+    rdfs:label "XML folding left unresolved"@en .
+
+vcard:EventB-vcard a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:VCard ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#VCard; class: Classification; claim: subclass. A vCard is one contact object. The lines of that object are not a phase."@en ;
+    rdfs:label "vcard"@en .
+
+vcard:EventB-stream a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:VCardStream ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#VCardStream; class: Classification; claim: functional. A stream is a well-formed UTF-8 sequence, and no other charset is valid. That link stays in OWL."@en ;
+    rdfs:label "stream"@en .
+
+vcard:EventB-data a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:DataValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#DataValue; class: Classification; claim: subclass. The value classes are disjoint kinds of one data value. That partition is not a phase."@en ;
+    rdfs:label "data"@en .
+
+vcard:EventB-resource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:ExternalResource ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#ExternalResource; class: Classification; claim: disjoint. The denoted resource and the URI that identifies it stay distinct. That disjointness stays in OWL."@en ;
+    rdfs:label "resource"@en .
+
+vcard:EventB-boolean a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:BooleanValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#BooleanValue; class: Classification; claim: enumeration. The Boolean value is the closed pair true and false, and the two spellings of each token are the same individual."@en ;
+    rdfs:label "boolean"@en .
+
+vcard:EventB-integer-sign a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:IntegerValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#IntegerValue; class: Classification; claim: functional. An omitted sign is the positive number of that integer. The number stays the value of the individual."@en ;
+    rdfs:label "integer sign"@en .
+
+vcard:EventB-integer-bounds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:IntegerValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#IntegerValue; class: Classification; claim: cardinality. An integer lies between the two signed 64-bit bounds. The bounds are not a phase."@en ;
+    rdfs:label "integer bounds"@en .
+
+vcard:EventB-integer-list a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:IntegerValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#IntegerValue; class: Shape; claim: order. A comma-separated integer list is one value whose items are present together. The shape is not a phase."@en ;
+    rdfs:label "integer list"@en .
+
+vcard:EventB-language-tag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. The language of a text value is vcard:hasLanguageTag, and its value is a language tag. That link stays in OWL."@en ;
+    rdfs:label "language tag"@en .
+
+vcard:EventB-language-param a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:LanguageParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#LanguageParameter; class: Classification; claim: functional. A language parameter's value is a language tag. That link stays in OWL."@en ;
+    rdfs:label "language param"@en .
+
+vcard:EventB-language-default a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject vcard:LanguageParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#LanguageParameter; class: Undetermined; claim: unresolved. Clause 5.1 names no single default language. A content-language header is not a class in this closure."@en ;
+    rdfs:label "language default"@en .
+
+vcard:EventB-pid-cardinality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:PidParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#PidParameter; class: Classification; claim: cardinality. A PID parameter does not inhere in a property that occurs at most once. That restriction stays in OWL."@en ;
+    rdfs:label "pid cardinality"@en .
+
+vcard:EventB-type-reading a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:TypeParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TypeParameter; class: Classification; claim: inherence. Work and home are readings of a type parameter together with the card's kind. Those individuals are present together, and the reading is not a phase."@en ;
+    rdfs:label "type reading"@en .
+
+vcard:EventB-mediatype a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:MediaTypeParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#MediaTypeParameter; class: Classification; claim: functional. A media-type parameter is a hint on the parameter individual. The hint is not a phase."@en ;
+    rdfs:label "mediatype"@en .
+
+vcard:EventB-geo-param a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:GeoParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#GeoParameter; class: Classification; claim: functional. A GEO parameter uses the same value form as a GEO property. That form stays in OWL."@en ;
+    rdfs:label "geo param"@en .
+
+vcard:EventB-tz-param a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:TzParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TzParameter; class: Classification; claim: functional. A TZ parameter uses the same value form as a time-zone property. That form stays in OWL."@en ;
+    rdfs:label "tz param"@en .
+
+vcard:EventB-begin-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Begin ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Begin; class: Shape; claim: order. A card begins with BEGIN. The properties are present together. The shape is not a phase."@en ;
+    rdfs:label "begin order"@en .
+
+vcard:EventB-begin-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Begin ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Begin; class: Classification; claim: cardinality. A card has exactly one BEGIN. The cardinality stays in OWL."@en ;
+    rdfs:label "begin card"@en .
+
+vcard:EventB-end-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:End ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#End; class: Shape; claim: order. A card ends with END. The properties are present together. The shape is not a phase."@en ;
+    rdfs:label "end order"@en .
+
+vcard:EventB-end-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:End ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#End; class: Classification; claim: cardinality. A card has exactly one END. The cardinality stays in OWL."@en ;
+    rdfs:label "end card"@en .
+
+vcard:EventB-source a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Source ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Source; class: Classification; claim: functional. A source property cites a URI and denotes a resource, and those two stay distinct."@en ;
+    rdfs:label "source"@en .
+
+vcard:EventB-fn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:FormattedName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#FormattedName; class: Classification; claim: cardinality. A card has at least one formatted name, and the value is text. That stays in OWL."@en ;
+    rdfs:label "fn"@en .
+
+vcard:EventB-name-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Name ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Name; class: Shape; claim: order. The five name components are present together in family, given, additional, prefix, suffix order. The shape is not a phase."@en ;
+    rdfs:label "name order"@en .
+
+vcard:EventB-nickname a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Nickname ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Nickname; class: Classification; claim: subclass. A nickname value is a text list. That stays in OWL."@en ;
+    rdfs:label "nickname"@en .
+
+vcard:EventB-photo a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Photo ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Photo; class: Classification; claim: functional. A photo denotes a resource identified by a URI. The resource and the URI stay distinct."@en ;
+    rdfs:label "photo"@en .
+
+vcard:EventB-birthday a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Birthday ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Birthday; class: Classification; claim: functional. A birthday value and its value parameter agree. That link stays in OWL."@en ;
+    rdfs:label "birthday"@en .
+
+vcard:EventB-anniversary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Anniversary ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Anniversary; class: Classification; claim: inherence. A language parameter may inhere in an anniversary. That permission stays in OWL."@en ;
+    rdfs:label "anniversary"@en .
+
+vcard:EventB-gender a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Gender ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Gender; class: Classification; claim: subclass. A gender value is text. That stays in OWL."@en ;
+    rdfs:label "gender"@en .
+
+vcard:EventB-address-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Address ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Address; class: Shape; claim: order. Address components occupy fixed positions, and a missing component keeps its separator. The shape is not a phase."@en ;
+    rdfs:label "address order"@en .
+
+vcard:EventB-email a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Email ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Email; class: Classification; claim: subclass. An email value is text. That stays in OWL."@en ;
+    rdfs:label "email"@en .
+
+vcard:EventB-impp a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:InstantMessaging ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#InstantMessaging; class: Classification; claim: functional. An instant-messaging value is a URI. The URI and the resource stay distinct."@en ;
+    rdfs:label "impp"@en .
+
+vcard:EventB-impp-tel a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject vcard:InstantMessaging ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#InstantMessaging; class: Undetermined; claim: unresolved. An instant-messaging URI that can also be voice or video should also be a telephone property. Clause 6.4.3 does not require that second property."@en ;
+    rdfs:label "impp tel"@en .
+
+vcard:EventB-lang a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Language ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Language; class: Classification; claim: functional. A language property's value is a language tag. That link stays in OWL."@en ;
+    rdfs:label "lang"@en .
+
+vcard:EventB-tz a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:TimeZone ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TimeZone; class: Classification; claim: subclass. A time-zone value is text, a URI, or a UTC offset. That union stays in OWL."@en ;
+    rdfs:label "tz"@en .
+
+vcard:EventB-tz-offset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject vcard:TimeZone ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#TimeZone; class: Undetermined; claim: unresolved. A UTC-offset time zone should not be used, and the offset may differ from the one written. Clause 6.5.1 does not choose one offset."@en ;
+    rdfs:label "tz offset"@en .
+
+vcard:EventB-geo a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.5.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Geo ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Geo; class: Classification; claim: functional. A geographic property denotes a resource identified by a URI. The resource and the URI stay distinct."@en ;
+    rdfs:label "geo"@en .
+
+vcard:EventB-title a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Title ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Title; class: Classification; claim: subclass. A title value is text. That stays in OWL."@en ;
+    rdfs:label "title"@en .
+
+vcard:EventB-role a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.6.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Role ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Role; class: Classification; claim: subclass. A role value is text. That stays in OWL."@en ;
+    rdfs:label "role"@en .
+
+vcard:EventB-logo a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.6.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Logo ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Logo; class: Classification; claim: functional. A logo denotes a resource identified by a URI. The resource and the URI stay distinct."@en ;
+    rdfs:label "logo"@en .
+
+vcard:EventB-org a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.6.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:OrganizationName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#OrganizationName; class: Shape; claim: order. Organization-name components are present together. The shape is not a phase."@en ;
+    rdfs:label "org"@en .
+
+vcard:EventB-member a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.6.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Member ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Member; class: Classification; claim: inherence. A member property inheres only in a group card. That restriction stays in OWL."@en ;
+    rdfs:label "member"@en .
+
+vcard:EventB-member-target a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.6.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject vcard:Member ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Member; class: Undetermined; claim: unresolved. A member URI may identify something other than a vCard. Clause 6.6.5 does not choose one target."@en ;
+    rdfs:label "member target"@en .
+
+vcard:EventB-related a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.6.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Related ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Related; class: Classification; claim: subclass. A related value is a URI or text. That union stays in OWL."@en ;
+    rdfs:label "related"@en .
+
+vcard:EventB-categories a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Categories ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Categories; class: Classification; claim: subclass. A categories value is a text list. That stays in OWL."@en ;
+    rdfs:label "categories"@en .
+
+vcard:EventB-note a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Note ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Note; class: Classification; claim: subclass. A note value is text. That stays in OWL."@en ;
+    rdfs:label "note"@en .
+
+vcard:EventB-prodid a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:ProductIdentifier ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#ProductIdentifier; class: Classification; claim: subclass. A product identifier is text. That stays in OWL."@en ;
+    rdfs:label "prodid"@en .
+
+vcard:EventB-revision a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Revision ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Revision; class: Classification; claim: subclass. A revision value is a timestamp. That stays in OWL."@en ;
+    rdfs:label "revision"@en .
+
+vcard:EventB-sound a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Sound ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Sound; class: Classification; claim: functional. A sound denotes a resource identified by a URI. The resource and the URI stay distinct."@en ;
+    rdfs:label "sound"@en .
+
+vcard:EventB-uid a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Uid ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Uid; class: Classification; claim: subclass. A UID value is a URI or text. That union stays in OWL."@en ;
+    rdfs:label "uid"@en .
+
+vcard:EventB-clientpidmap a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:ClientPidMap ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#ClientPidMap; class: Classification; claim: cardinality. A client PID map source is a positive integer. That bound stays in OWL."@en ;
+    rdfs:label "clientpidmap"@en .
+
+vcard:EventB-url a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Url ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Url; class: Classification; claim: functional. A URL denotes a resource identified by a URI. The resource and the URI stay distinct."@en ;
+    rdfs:label "url"@en .
+
+vcard:EventB-version-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Version ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Version; class: Classification; claim: cardinality. A card has exactly one version and that value is 4.0. The cardinality stays in OWL."@en ;
+    rdfs:label "version card"@en .
+
+vcard:EventB-version-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Version ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Version; class: Shape; claim: order. VERSION is the line immediately after BEGIN. The two properties are present together. The shape is not a phase."@en ;
+    rdfs:label "version order"@en .
+
+vcard:EventB-key a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.8.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:Key ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#Key; class: Classification; claim: subclass. A key value is a URI or text. That union stays in OWL."@en ;
+    rdfs:label "key"@en .
+
+vcard:EventB-fburl a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.9.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:FreeBusyUrl ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#FreeBusyUrl; class: Classification; claim: functional. A free-busy URL denotes a resource identified by a URI. The resource and the URI stay distinct."@en ;
+    rdfs:label "fburl"@en .
+
+vcard:EventB-caladruri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.9.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:CalendarAddressUri ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#CalendarAddressUri; class: Classification; claim: functional. A calendar address denotes a resource identified by a URI. The resource and the URI stay distinct."@en ;
+    rdfs:label "caladruri"@en .
+
+vcard:EventB-caluri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.9.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:CalendarUri ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#CalendarUri; class: Classification; claim: functional. A calendar URI denotes a resource identified by a URI. The resource and the URI stay distinct."@en ;
+    rdfs:label "caluri"@en .
+
+vcard:EventB-experimental a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:ExperimentalName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#ExperimentalName; class: Classification; claim: subclass. An experimental name is a property occurrence. The set of such names is not a closed enumeration."@en ;
+    rdfs:label "experimental"@en .
+
+vcard:EventB-iana a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject vcard:IanaRegisteredName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/vcard#IanaRegisteredName; class: Classification; claim: subclass. An IANA-registered name is a property occurrence. Tokens added later are not a closed enumeration."@en ;
+    rdfs:label "iana"@en .
+
+vcard:EventB-no-closure-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 1 has no addressed term and no class whose clause number is 1, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 1 has no closure document"@en .
+
+vcard:EventB-no-closure-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2 has no addressed term and no class whose clause number is 2, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 2 has no closure document"@en .
+
+vcard:EventB-no-closure-3-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 3.2 has no addressed term and no class whose clause number is 3.2, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 3.2 has no closure document"@en .
+
+vcard:EventB-no-closure-3-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 3.3 has no addressed term and no class whose clause number is 3.3, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 3.3 has no closure document"@en .
+
+vcard:EventB-no-closure-3-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 3.4 has no addressed term and no class whose clause number is 3.4, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 3.4 has no closure document"@en .
+
+vcard:EventB-no-closure-4-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.1 has no addressed term and no class whose clause number is 4.1, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 4.1 has no closure document"@en .
+
+vcard:EventB-no-closure-4-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.3 has no addressed term and no class whose clause number is 4.3, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 4.3 has no closure document"@en .
+
+vcard:EventB-no-closure-4-3-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.3.1 has no addressed term and no class whose clause number is 4.3.1, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 4.3.1 has no closure document"@en .
+
+vcard:EventB-no-closure-4-3-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.3.2 has no addressed term and no class whose clause number is 4.3.2, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 4.3.2 has no closure document"@en .
+
+vcard:EventB-no-closure-4-3-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.3.3 has no addressed term and no class whose clause number is 4.3.3, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 4.3.3 has no closure document"@en .
+
+vcard:EventB-no-closure-4-3-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.3.4 has no addressed term and no class whose clause number is 4.3.4, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 4.3.4 has no closure document"@en .
+
+vcard:EventB-no-closure-4-3-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.3.5 has no addressed term and no class whose clause number is 4.3.5, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 4.3.5 has no closure document"@en .
+
+vcard:EventB-no-closure-4-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.6 has no addressed term and no class whose clause number is 4.6, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 4.6 has no closure document"@en .
+
+vcard:EventB-no-closure-4-7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.7 has no addressed term and no class whose clause number is 4.7, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 4.7 has no closure document"@en .
+
+vcard:EventB-no-closure-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5 has no addressed term and no class whose clause number is 5, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 5 has no closure document"@en .
+
+vcard:EventB-no-closure-5-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 has no addressed term and no class whose clause number is 5.2, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 5.2 has no closure document"@en .
+
+vcard:EventB-no-closure-5-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.3 has no addressed term and no class whose clause number is 5.3, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 5.3 has no closure document"@en .
+
+vcard:EventB-no-closure-5-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.4 has no addressed term and no class whose clause number is 5.4, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 5.4 has no closure document"@en .
+
+vcard:EventB-no-closure-5-8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.8" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.8 has no addressed term and no class whose clause number is 5.8, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 5.8 has no closure document"@en .
+
+vcard:EventB-no-closure-5-9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.9" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.9 has no addressed term and no class whose clause number is 5.9, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 5.9 has no closure document"@en .
+
+vcard:EventB-no-closure-7-1-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 7.1.1 has no addressed term and no class whose clause number is 7.1.1, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 7.1.1 has no closure document"@en .
+
+vcard:EventB-no-closure-7-1-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 7.1.2 has no addressed term and no class whose clause number is 7.1.2, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 7.1.2 has no closure document"@en .
+
+vcard:EventB-no-closure-7-1-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 7.1.3 has no addressed term and no class whose clause number is 7.1.3, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 7.1.3 has no closure document"@en .
+
+vcard:EventB-no-closure-7-2-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 7.2.1 has no addressed term and no class whose clause number is 7.2.1, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 7.2.1 has no closure document"@en .
+
+vcard:EventB-no-closure-7-2-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 7.2.2 has no addressed term and no class whose clause number is 7.2.2, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 7.2.2 has no closure document"@en .
+
+vcard:EventB-no-closure-7-2-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 7.2.3 has no addressed term and no class whose clause number is 7.2.3, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 7.2.3 has no closure document"@en .
+
+vcard:EventB-no-closure-7-2-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 7.2.4 has no addressed term and no class whose clause number is 7.2.4, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 7.2.4 has no closure document"@en .
+
+vcard:EventB-no-closure-7-2-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 7.2.5 has no addressed term and no class whose clause number is 7.2.5, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 7.2.5 has no closure document"@en .
+
+vcard:EventB-no-closure-8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 8 has no addressed term and no class whose clause number is 8, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 8 has no closure document"@en .
+
+vcard:EventB-no-closure-9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 9 has no addressed term and no class whose clause number is 9, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 9 has no closure document"@en .
+
+vcard:EventB-no-closure-10-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 10.1 has no addressed term and no class whose clause number is 10.1, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 10.1 has no closure document"@en .
+
+vcard:EventB-no-closure-10-2-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 10.2.1 has no addressed term and no class whose clause number is 10.2.1, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 10.2.1 has no closure document"@en .
+
+vcard:EventB-no-closure-10-2-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 10.2.2 has no addressed term and no class whose clause number is 10.2.2, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 10.2.2 has no closure document"@en .
+
+vcard:EventB-no-closure-10-2-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 10.2.3 has no addressed term and no class whose clause number is 10.2.3, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 10.2.3 has no closure document"@en .
+
+vcard:EventB-no-closure-10-2-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 10.2.4 has no addressed term and no class whose clause number is 10.2.4, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 10.2.4 has no closure document"@en .
+
+vcard:EventB-no-closure-10-2-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 10.2.5 has no addressed term and no class whose clause number is 10.2.5, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 10.2.5 has no closure document"@en .
+
+vcard:EventB-no-closure-10-2-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 10.2.6 has no addressed term and no class whose clause number is 10.2.6, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 10.2.6 has no closure document"@en .
+
+vcard:EventB-no-closure-10-3-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 10.3.1 has no addressed term and no class whose clause number is 10.3.1, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 10.3.1 has no closure document"@en .
+
+vcard:EventB-no-closure-10-3-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 10.3.2 has no addressed term and no class whose clause number is 10.3.2, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 10.3.2 has no closure document"@en .
+
+vcard:EventB-no-closure-10-3-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 10.3.3 has no addressed term and no class whose clause number is 10.3.3, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 10.3.3 has no closure document"@en .
+
+vcard:EventB-no-closure-10-3-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 10.3.4 has no addressed term and no class whose clause number is 10.3.4, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 10.3.4 has no closure document"@en .
+
+vcard:EventB-no-closure-11 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 11 has no addressed term and no class whose clause number is 11, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 11 has no closure document"@en .
+
+vcard:EventB-no-closure-12-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 12.1 has no addressed term and no class whose clause number is 12.1, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 12.1 has no closure document"@en .
+
+vcard:EventB-no-closure-12-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 12.2 has no addressed term and no class whose clause number is 12.2, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause 12.2 has no closure document"@en .
+
+vcard:EventB-no-closure-A a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause A has no addressed term and no class whose clause number is A, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause A has no closure document"@en .
+
+vcard:EventB-no-closure-A-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause A.1 has no addressed term and no class whose clause number is A.1, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause A.1 has no closure document"@en .
+
+vcard:EventB-no-closure-A-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause A.2 has no addressed term and no class whose clause number is A.2, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause A.2 has no closure document"@en .
+
+vcard:EventB-no-closure-A-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause A.3 has no addressed term and no class whose clause number is A.3, so there is no closure document. Document IRIs: none."@en ;
+    rdfs:label "clause A.3 has no closure document"@en .

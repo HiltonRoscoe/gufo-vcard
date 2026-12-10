@@ -1,0 +1,35 @@
+machine AssumeTelephoneType_flag /* Superposition refinement. phase is retained. tookVoice records that an absent TYPE was read. The gluing invariant is phase = voice exactly when tookVoice is TRUE. The absent-TYPE guard is unchanged. */
+
+refines AssumeTelephoneType
+
+sees TelephoneType
+
+variables
+  phase /* Retained from AssumeTelephoneType. */
+  tookVoice /* An absent TYPE was read as voice. Not a type class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_took tookVoice∈BOOL
+  @glue phase=voice⇔tookVoice=TRUE /* Gluing invariant. Voice is exactly a completed reading. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_took tookVoice ≔ FALSE
+  end
+
+  event assume /* Same absent-TYPE guard as the abstract event, and record the reading. */
+  refines assume
+  any phone
+  where
+  @grd_phase phase=pending
+  @grd_phone phone∈Telephone
+  @grd_absent phone∈absentType
+  then
+  @act_phase phase ≔ voice
+  @act_took tookVoice ≔ TRUE
+  end
+
+end

@@ -1,0 +1,16 @@
+context XmlNewline /* Shallow context for clause 6.1.5. TextValue is the set of vcard:TextValue individuals. ready is the subset whose backslashes are already doubled. Phase is machine state and is not a gUFO class. The character replacement is not a formula of this context. */
+
+sets
+  TextValue /* Individuals of a text value. The class stays in the card module. */
+  Phase /* Newline spelling. Not an OWL class. */
+
+constants
+  ready /* Text whose backslashes are already doubled. */
+  pending
+  newlineEscaped
+
+axioms
+  @readySubset ready⊆TextValue /* The escape guard quantifies over text that has already doubled its backslashes. */
+  @phases partition(Phase,{pending},{newlineEscaped}) /* Newlines are not yet escaped, or they have been escaped. */
+
+end

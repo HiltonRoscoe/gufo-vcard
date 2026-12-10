@@ -1,0 +1,27 @@
+machine EscapeNewline /* Abstract machine for clause 6.1.5. escapeNewline escapes newlines only after backslashes have been doubled. Folding the line has no event. The spelling is not a second text class. */
+
+sees XmlNewline
+
+variables
+  phase /* Whether newlines have been escaped. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event escapeNewline /* Escape newlines after backslashes are doubled. Clause 6.1.5. */
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈TextValue
+  @grd_ready text∈ready
+  then
+  @act_phase phase ≔ newlineEscaped
+  end
+
+end

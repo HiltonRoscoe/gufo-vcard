@@ -1,0 +1,35 @@
+machine EscapeBackslash_flag /* Superposition refinement. phase is retained. doubled records that backslashes were doubled. The gluing invariant is phase = backslashEscaped exactly when doubled is TRUE. The XML-text guard is unchanged. */
+
+refines EscapeBackslash
+
+sees XmlBackslash
+
+variables
+  phase /* Retained from EscapeBackslash. */
+  doubled /* Backslashes were doubled. Not a second text value. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_doubled doubled∈BOOL
+  @glue phase=backslashEscaped⇔doubled=TRUE /* Gluing invariant. Doubled backslashes are exactly a completed replacement. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_doubled doubled ≔ FALSE
+  end
+
+  event escapeBackslash /* Same XML-text guard as the abstract event, and record the replacement. */
+  refines escapeBackslash
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈TextValue
+  @grd_xml text∈xmlText
+  then
+  @act_phase phase ≔ backslashEscaped
+  @act_doubled doubled ≔ TRUE
+  end
+
+end
