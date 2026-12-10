@@ -1,0 +1,39 @@
+machine AssumeKind_flag /* Superposition refinement. phase and kind are retained. tookKind records that an absent KIND was read. The gluing invariant is phase = assumed exactly when tookKind is TRUE. The absent-KIND guard is unchanged. */
+
+refines AssumeKind
+
+sees KindDefault
+
+variables
+  phase /* Retained from AssumeKind. */
+  kind /* Retained from AssumeKind. */
+  tookKind /* An absent KIND was read as the individual token. Not an individual card. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_kind kind∈KindValue
+  @typing_took tookKind∈BOOL
+  @glue phase=assumed⇔tookKind=TRUE /* Gluing invariant. A completed reading is exactly the assumed phase. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_kind kind :∈ KindValue
+  @init_took tookKind ≔ FALSE
+  end
+
+  event assume /* Same absent-KIND guard as the abstract event, and record the reading. */
+  refines assume
+  any card
+  where
+  @grd_phase phase=pending
+  @grd_card card∈VCard
+  @grd_absent card∈absentKind
+  then
+  @act_phase phase ≔ assumed
+  @act_kind kind ≔ individualKind
+  @act_took tookKind ≔ TRUE
+  end
+
+end

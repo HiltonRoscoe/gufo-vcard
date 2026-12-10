@@ -1,0 +1,25 @@
+context KindDefault /* Shallow context for clause 6.1.4. VCard is the set of vcard:VCard individuals. KindValue is the set of vcard:KindValue individuals. The four defined tokens are copied and no other token is added. Phase is machine state and is not a gUFO class. An absent KIND does not make the card an individual card. */
+
+sets
+  VCard /* Individuals of a vCard. The class stays in the card module. */
+  KindValue /* Individuals of a kind value. The set stays open. */
+  Phase /* Reading phase. Not an OWL class. */
+
+constants
+  absentKind /* Cards with no KIND property. */
+  individualKind /* The defined individual token. */
+  groupKind /* The defined group token. */
+  organizationKind /* The defined organization token. */
+  locationKind /* The defined location token. */
+  pending
+  assumed
+
+axioms
+  @absentSubset absentKind⊆VCard /* The assume guard quantifies over cards that have no KIND. */
+  @individualMember individualKind∈KindValue /* Copied from the kind individuals. Not a new token. */
+  @groupMember groupKind∈KindValue
+  @organizationMember organizationKind∈KindValue
+  @locationMember locationKind∈KindValue
+  @phases partition(Phase,{pending},{assumed}) /* A card has not been read, or the absent KIND has been read. */
+
+end

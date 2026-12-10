@@ -1,0 +1,16 @@
+context XmlPreserve /* Shallow context for clause 6.1.5. XmlProperty is the set of vcard:XmlProperty individuals. Phase is machine state and is not a gUFO class. Preservation does not identify the property with the element it is read as. */
+
+sets
+  XmlProperty /* Individuals of an XML property. The class stays in the card module. */
+  Phase /* Preservation phase. Not an OWL class. */
+
+constants
+  propagated /* XML properties of a card that is being propagated. */
+  pending
+  preserved
+
+axioms
+  @propagatedSubset propagated⊆XmlProperty /* The preserve guard quantifies over XML properties of a card being propagated. */
+  @phases partition(Phase,{pending},{preserved}) /* A property is not yet kept, or it has been kept. */
+
+end

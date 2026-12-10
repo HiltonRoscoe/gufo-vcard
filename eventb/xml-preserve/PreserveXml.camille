@@ -1,0 +1,27 @@
+machine PreserveXml /* Abstract machine for clause 6.1.5. preserve keeps an XML property while a card is propagated. The property and the element it is read as stay distinct. Folding that property's text has no event. */
+
+sees XmlPreserve
+
+variables
+  phase /* Whether an XML property has been kept. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event preserve /* Keep an XML property of a card being propagated. Clause 6.1.5. */
+  any property
+  where
+  @grd_phase phase=pending
+  @grd_property property∈XmlProperty
+  @grd_propagated property∈propagated
+  then
+  @act_phase phase ≔ preserved
+  end
+
+end

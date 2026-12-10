@@ -1,0 +1,16 @@
+context TelephoneType /* Shallow context for clause 6.4.1. Telephone is the set of vcard:Telephone individuals. voice is machine state and is not a gUFO class. The telephone TYPE tokens are not copied, because this context does not close that open set. */
+
+sets
+  Telephone /* Individuals of a telephone property. The class stays in the card module. */
+  Phase /* Assumed TYPE. Not an OWL class. */
+
+constants
+  absentType /* Telephone properties with no TYPE parameter. */
+  pending
+  voice /* The assumed type. Not an OWL individual. */
+
+axioms
+  @absentSubset absentType⊆Telephone /* The assume guard quantifies over telephone properties that have no TYPE. */
+  @phases partition(Phase,{pending},{voice}) /* A telephone has not been read, or the assumed type is voice. */
+
+end

@@ -1,0 +1,27 @@
+machine EscapeBackslash /* Abstract machine for clause 6.1.5. escapeBackslash doubles backslashes in an XML property's text before newlines are escaped. The spelling is not a second text class. */
+
+sees XmlBackslash
+
+variables
+  phase /* Whether backslashes have been doubled. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event escapeBackslash /* Double backslashes in an XML property's text. Clause 6.1.5. Newline escaping has no event here. */
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈TextValue
+  @grd_xml text∈xmlText
+  then
+  @act_phase phase ≔ backslashEscaped
+  end
+
+end

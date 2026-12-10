@@ -1,0 +1,31 @@
+machine AssumeKind /* Abstract machine for clause 6.1.4. assume reads a card that has no KIND as the individual token. An unrecognized token has no event. The card is not reclassified. */
+
+sees KindDefault
+
+variables
+  phase /* Whether an absent KIND has been read. */
+  kind /* The kind token read for that card. Not an individual card. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_kind kind∈KindValue
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_kind kind :∈ KindValue
+  end
+
+  event assume /* Read an absent KIND as the individual token. Clause 6.1.4. An unrecognized token has no event. */
+  any card
+  where
+  @grd_phase phase=pending
+  @grd_card card∈VCard
+  @grd_absent card∈absentKind
+  then
+  @act_phase phase ≔ assumed
+  @act_kind kind ≔ individualKind
+  end
+
+end
