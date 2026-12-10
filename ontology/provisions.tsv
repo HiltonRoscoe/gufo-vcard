@@ -1,0 +1,117 @@
+2	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC2119].
+3.2	SHOULD	Content lines SHOULD be folded to a maximum width of 75 octets, excluding the line break.
+3.2	MUST	Multi-octet characters MUST remain contiguous.
+3.2	MAY	A logical line MAY be continued on the next physical line anywhere between two characters by inserting a CRLF immediately followed by a single white space character (space (U+0020) or horizontal tab (U+0009)).
+3.2	MUST	The folded line MUST contain at least one character.
+3.2	SHOULD	For this reason, implementations SHOULD unfold lines in such a way as to properly restore the original sequence.
+3.3	MUST	vcard-entity = 1*vcard vcard = "BEGIN:VCARD" CRLF "VERSION:4.0" CRLF 1*contentline "END:VCARD" CRLF ; A vCard object MUST include the VERSION and FN properties.
+3.3	MUST	; VERSION MUST come immediately after BEGIN:VCARD.
+3.3	SHOULD	; When generating a content line, lines longer than 75 ; characters SHOULD be folded according to the folding ; procedure described in Section 3.2.
+3.3	MAY	Parameter values MAY be case-sensitive or case-insensitive, depending on their definition.
+3.3	RECOMMENDED	Based on experience with vCard 3 interoperability, it is RECOMMENDED that property and parameter names be upper-case on output.
+3.3	SHOULD	The group name is a syntactic convention used to indicate that all property names prefaced with the same group name SHOULD be grouped together when displayed by an application.
+3.3	MAY	Implementations that do not understand or support grouping MAY simply strip off any text before a "." to the left of the type name and present the types and values as normal.
+3.3	MUST	Property cardinalities are indicated using the following notation, which is based on ABNF (see [RFC5234], Section 3.6): +-------------+--------------------------------------------------+ | Cardinality | Meaning | +-------------+--------------------------------------------------+ | 1 | Exactly one instance per vCard MUST be present.
+3.3	MAY	| | *1 | Exactly one instance per vCard MAY be present.
+3.3	MUST	| | 1* | One or more instances per vCard MUST be present.
+3.3	MAY	| | * | One or more instances per vCard MAY be present.
+3.4	MUST	Therefore, a COMMA character in a value MUST be escaped with a BACKSLASH character (U+005C), even for properties that don't allow multiple instances (for consistency).
+3.4	MUST	Therefore, a SEMICOLON in a field of such a "compound" property MUST be escaped with a BACKSLASH character.
+3.4	MAY	SEMICOLON characters in non-compound properties MAY be escaped.
+3.4	MUST	Therefore, a COMMA character in one of a field's values MUST be escaped with a BACKSLASH character, even for fields that don't allow multiple values (for consistency).
+3.4	MUST NOT	Compound properties allowing multiple instances MUST NOT be encoded in a single content line.
+3.4	MUST	Finally, BACKSLASH characters in values MUST be escaped with a BACKSLASH character.
+3.4	MUST	NEWLINE (U+000A) characters in values MUST be encoded by two characters: a BACKSLASH followed by either an 'n' (U+006E) or an 'N' (U+004E).
+3.4	MUST NOT	In all other cases, escaping MUST NOT be used.
+4.1	MUST	Examples for "text": this is a text value this is one value,this is another this is a single value\, with a comma encoded A formatted text line break in a text value type MUST be represented as the character sequence backslash (U+005C) followed by a Latin small letter n (U+006E) or a Latin capital letter N (U+004E), that is, "\n" or "\N".
+4.6	MUST	Implementations MUST support a precision equal or better than that of the IEEE "binary64" format [IEEE.754.2008].
+4.7	MUST	The basic format for ISO 8601 UTC offsets MUST be used.
+5	MUST	Property parameter value elements that contain the COLON (U+003A), SEMICOLON (U+003B), or COMMA (U+002C) character separators MUST be specified as quoted-string text values.
+5	MUST NOT	Property parameter values MUST NOT contain the DQUOTE (U+0022) character.
+5	MUST	Applications MUST ignore x-param and iana-param values they don't recognize.
+5.2	OPTIONAL	The VALUE parameter is OPTIONAL, used to identify the value type (data type) and format of the value.
+5.2	MUST NOT	The Perreault Standards Track [Page 16] RFC 6350 vCard August 2011 predefined data type values MUST NOT be repeated in COMMA-separated value lists except within the N, NICKNAME, ADR, and CATEGORIES properties.
+5.3	OPTIONAL	The PREF parameter is OPTIONAL and is used to indicate that the corresponding instance of a property is preferred by the vCard author.
+5.3	MUST	Its value MUST be an integer between 1 and 100 that quantifies the level of preference.
+5.3	MUST	When the parameter is absent, the default MUST be to interpret the property instance as being least preferred.
+5.3	MUST NOT	A given value, or the absence of a value, MUST NOT be interpreted on its own.
+5.3	MAY	This parameter MAY be applied to any property that allows multiple instances.
+5.4	MUST NOT	Property instances without the ALTID parameter MUST NOT be considered an alternative representation of any other property instance.
+5.4	MAY	Values for the ALTID parameter are not globally unique: they MAY be reused for different property names.
+5.4	MAY	But that would be illegal because N has cardinality *1.) The ALTID property MAY also be used in may contexts other than with the LANGUAGE parameter.
+5.5	MAY	It MAY appear more than once in a given property.
+5.5	MUST NOT	It MUST NOT appear on properties that may have only one instance per vCard.
+5.6	MUST NOT	The TYPE parameter MUST NOT be applied on other properties defined in this document.
+5.7	OPTIONAL	Its use is OPTIONAL.
+5.8	MUST	A vCard implementation MUST ignore properties with a CALSCALE parameter value that it does not understand.
+5.9	MUST	This parameter's value is a comma-separated list that MUST have as many or fewer elements as the corresponding property value has components.
+6.1.1	MUST	Value type: text Cardinality: 1 Special notes: The content entity MUST begin with the BEGIN property with a value of "VCARD".
+6.1.2	MUST	Value type: text Cardinality: 1 Special notes: The content entity MUST end with the END type with a value of "VCARD".
+6.1.4	MUST NOT	An organization vCard will not (in fact, MUST NOT) contain MEMBER properties, and so these are something of a cross between "individual" and "group".
+6.1.4	MAY	vCards MAY include private or experimental values for KIND.
+6.1.4	MUST	A new value's specification document MUST specify which properties make sense for that new kind of vCard and which do not.
+6.1.4	MUST	Implementations MUST support the specific string values defined above.
+6.1.4	MUST	If this property is absent, "individual" MUST be assumed as the default.
+6.1.4	SHOULD	If this property is present but the implementation does not understand its value (the value is an x-name or iana-token that the implementation does not support), the implementation SHOULD act in a neutral way, which usually means treating the vCard as though its kind were "individual".
+6.1.4	MAY	The presence of MEMBER properties MAY, however, be taken as an indication that the unknown kind is an extension of "group".
+6.1.5	MUST	Cardinality: * Special notes: The content of this property is a single XML 1.0 [W3C.REC-xml-20081126] element whose namespace MUST be explicitly specified using the xmlns attribute and MUST NOT be the vCard 4 Perreault Standards Track [Page 27] RFC 6350 vCard August 2011 namespace ("urn:ietf:params:xml:ns:vcard-4.0").
+6.1.5	OPTIONAL	Support for this property is OPTIONAL, but implementations of this specification MUST preserve instances of this property when propagating vCards.
+6.2.1	MUST	The property MUST be present in the vCard object.
+6.2.2	SHOULD	The property SHOULD be present in the vCard object when the name of the object the vCard represents follows the X.520 model.
+6.2.2	MAY	The SORT-AS parameter MAY be applied to this property.
+6.2.5	MUST	Cardinality: *1 ABNF: BDAY-param = BDAY-param-date / BDAY-param-text BDAY-value = date-and-or-time / text ; Value and parameter MUST match.
+6.2.6	MUST	Cardinality: *1 ABNF: ANNIVERSARY-param = "VALUE=" ("date-and-or-time" / "text") ANNIVERSARY-value = date-and-or-time / text ; Value and parameter MUST match.
+6.3.1	MUST	The component values MUST be specified in their corresponding position.
+6.3.1	MUST	When a component value is missing, the associated component separator MUST still be specified.
+6.3.1	SHOULD	To ensure maximal interoperability, their values SHOULD be empty.
+6.3.1	MAY	The GEO and TZ parameters MAY be used with this property.
+6.4.1	SHOULD	Value type: By default, it is a single free-form text value (for backward compatibility with vCard 3), but it SHOULD be reset to a URI value.
+6.4.1	MAY	It is expected that the URI scheme will be "tel", as specified in [RFC3966], but other schemes MAY be used.
+6.4.1	SHOULD	If this property's value is a URI that can also be used for instant messaging, the IMPP (Section 6.4.3) property SHOULD be used in addition to this property.
+6.4.1	MUST	ABNF: TEL-param = TEL-text-param / TEL-uri-param TEL-value = TEL-text-value / TEL-uri-value ; Value and parameter MUST match.
+6.4.1	MUST NOT	TEL-text-param = "VALUE=text" TEL-text-value = text TEL-uri-param = "VALUE=uri" / mediatype-param TEL-uri-value = URI TEL-param =/ type-param / pid-param / pref-param / altid-param / any-param type-param-tel = "text" / "voice" / "fax" / "cell" / "video" / "pager" / "textphone" / iana-token / x-name ; type-param-tel MUST NOT be used with a property other than TEL.
+6.4.3	SHOULD	Perreault Standards Track [Page 36] RFC 6350 vCard August 2011 If this property's value is a URI that can be used for voice and/or video, the TEL property (Section 6.4.1) SHOULD be used in addition to this property.
+6.5.1	SHOULD NOT	Note that utc-offset values SHOULD NOT be used because the UTC offset varies with time -- not just because of the usual daylight saving time shifts that occur in may regions, but often entire regions will "re-base" their overall offset.
+6.5.1	MUST	ABNF: TZ-param = "VALUE=" ("text" / "uri" / "utc-offset") TZ-value = text / URI / utc-offset ; Value and parameter MUST match.
+6.5.1	RECOMMENDED	TZ-param =/ altid-param / pid-param / pref-param / type-param / mediatype-param / any-param Examples: TZ:Raleigh/North America TZ;VALUE=utc-offset:-0500 ; Note: utc-offset format is NOT RECOMMENDED.
+6.5.2	MAY	Cardinality: * Special notes: The "geo" URI scheme [RFC5870] is particularly well suited for this property, but other schemes MAY be used.
+6.6.4	MAY	The SORT-AS parameter MAY be applied to this property.
+6.6.5	MAY	It MAY refer to something other than a vCard object.
+6.6.5	MUST NOT	Cardinality: * Special notes: This property MUST NOT be present unless the value of the KIND property is "group".
+6.6.6	MAY	Cardinality: * Special notes: The TYPE parameter MAY be used to characterize the related entity.
+6.6.6	MUST	Perreault Standards Track [Page 42] RFC 6350 vCard August 2011 emergency: indicates an emergency contact ABNF: RELATED-param = RELATED-param-uri / RELATED-param-text RELATED-value = URI / text ; Parameter and value MUST match.
+6.6.6	MUST NOT	RELATED-param-uri = "VALUE=uri" / mediatype-param RELATED-param-text = "VALUE=text" / language-param RELATED-param =/ pid-param / pref-param / altid-param / type-param / any-param type-param-related = related-type-value *("," related-type-value) ; type-param-related MUST NOT be used with a property other than ; RELATED.
+6.7.3	SHOULD	Cardinality: *1 Special notes: Implementations SHOULD use a method such as that specified for Formal Public Identifiers in [ISO9070] or for Universal Resource Names in [RFC3406] to ensure that the text value is unique.
+6.7.6	MAY	It MAY also be reset to free-form text.
+6.7.6	MAY	The "uuid" URN namespace defined in [RFC4122] is particularly well suited to this task, but other URI schemes MAY be used.
+6.7.6	MAY	Free-form text MAY also be used.
+6.7.6	MUST	ABNF: UID-param = UID-uri-param / UID-text-param UID-value = UID-uri-value / UID-text-value ; Value and parameter MUST match.
+6.7.7	MAY	The "uuid" URN namespace defined in [RFC4122] is particularly well suited to this task, but other URI schemes MAY be used.
+6.7.7	MUST	Each distinct source identifier present in a vCard MUST have an associated CLIENTPIDMAP.
+6.7.7	MUST	PID source identifiers MUST be strictly positive.
+6.7.7	MUST NOT	As a special exception, the PID parameter MUST NOT be applied to this property.
+6.7.9	MUST	Cardinality: 1 Special notes: This property MUST be present in the vCard object, and it must appear immediately after BEGIN:VCARD.
+6.7.9	MUST	The value MUST be "4.0" if the vCard corresponds to this specification.
+6.8.1	MUST	Cardinality: * Perreault Standards Track [Page 48] RFC 6350 vCard August 2011 ABNF: KEY-param = KEY-uri-param / KEY-text-param KEY-value = KEY-uri-value / KEY-text-value ; Value and parameter MUST match.
+7.1.1	MUST	vCard instances for which the UID properties (Section 6.7.6) are equivalent MUST be matched.
+7.1.1	MAY	Perreault Standards Track [Page 51] RFC 6350 vCard August 2011 In all other cases, vCard instances MAY be matched at the discretion of the synchronization engine.
+7.1.2	MUST NOT	Property instances belonging to unmatched vCards MUST NOT be matched.
+7.1.2	MUST NOT	Property instances whose name (e.g., EMAIL, TEL, etc.) is not the same MUST NOT be matched.
+7.1.2	MUST NOT	Property instances whose name is CLIENTPIDMAP are handled separately and MUST NOT be matched.
+7.1.2	MUST	The synchronization MUST ensure that there is consistency of CLIENTPIDMAPs among matched vCard instances.
+7.1.2	MUST	Property instances belonging to matched vCards, whose name is the same, and whose maximum cardinality is 1, MUST be matched.
+7.1.2	MUST	Property instances belonging to matched vCards, whose name is the same, and whose PID parameters match, MUST be matched.
+7.1.2	MAY	In all other cases, property instances MAY be matched at the discretion of the synchronization engine.
+7.1.3	MUST	PID parameters for which at least one pair of their values represent the same global value MUST be matched.
+7.1.3	MAY	In all other cases, PID parameters MAY be matched at the discretion of the synchronization engine.
+7.2.4	MAY	Note that in this case, the rules of Section 7.1.2 state that two properties MAY be matched at the discretion of the synchronization engine.
+9	SHOULD	In cases where the confidentiality or authenticity of information contained in vCard is a concern, the vCard SHOULD be transported using one of these secure mechanisms.
+9	SHOULD	In cases where the vitality of data is important to an originator of a vCard, the SOURCE property (Section 6.1.3) SHOULD be specified.
+10.1	MUST	If this parameter is present, all vCards in a text/vcard body part MUST have a VERSION property with value identical to that of this MIME parameter.
+10.1	MUST NOT	"charset": as defined for text/plain [RFC2046]; encodings other than UTF-8 [RFC3629] MUST NOT be used.
+10.2.1	MUST	Registration of new vCard elements MUST be reviewed by the designated expert and published in an RFC.
+10.2.1	REQUIRED	A Standards Track RFC is REQUIRED for the registration of new value data types that modify existing properties.
+10.2.1	REQUIRED	A Standards Track RFC is also REQUIRED for registration of vCard elements that modify vCard elements previously documented in a Standards Track RFC.
+10.2.1	MUST	An RFC specifying new vCard elements MUST include the completed registration templates, which MAY be expanded with additional information.
+10.2.1	SHOULD	An XML representation SHOULD be defined for new vCard elements.
+10.2.3	MUST	Property parameters: Any of the valid property parameters for the property MUST be specified.

@@ -1,0 +1,140 @@
+@prefix vcard: <https://hiltonroscoe.com/ns/gufo/vcard#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The card gate executes this file. A negative is an inconsistency probe
+# or an asserted owl:disjointWith. An expected count of 0 is not used.
+<https://hiltonroscoe.com/ns/gufo/vcard#vcard-cq> a owl:Ontology ;
+    dc:title "gUFO-vCard competency questions"@en ;
+    rdfs:comment "The language is not the publication. A property is not the card. A URI is not the resource it identifies. An organization card has no member. An XML property is not an element."@en .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#cq-format-is-language> a cq:Question ;
+    cq:id "format-is-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX vcard: <https://hiltonroscoe.com/ns/gufo/vcard#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            vcard:vcardFormat a markup:FormalLanguage .
+            vcard:rfc6350 markup:defines vcard:vcardFormat .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#cq-card-has-formatted-name> a cq:Question ;
+    cq:id "card-has-formatted-name" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX vcard: <https://hiltonroscoe.com/ns/gufo/vcard#>
+        ASK {
+            vcard:sampleCard vcard:hasProperty vcard:sampleFn .
+            vcard:sampleFn a vcard:FormattedName .
+            vcard:sampleVersion vcard:hasDataValue vcard:versionFour .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#cq-photo-reference-is-uri> a cq:Question ;
+    cq:id "photo-reference-is-uri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX vcard: <https://hiltonroscoe.com/ns/gufo/vcard#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        ASK { vcard:samplePhotoReference a uri:URI . vcard:samplePhoto vcard:hasReference vcard:samplePhotoReference }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#cq-extension-element> a cq:Question ;
+    cq:id "extension-element-is-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX vcard: <https://hiltonroscoe.com/ns/gufo/vcard#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { vcard:ExtensionXmlElement rdfs:subClassOf xml1:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#cq-language-tag> a cq:Question ;
+    cq:id "language-uses-language-tag" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX vcard: <https://hiltonroscoe.com/ns/gufo/vcard#>
+        PREFIX bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK {
+            vcard:hasLanguageTag rdfs:range bcp47:LanguageTag .
+            vcard:Language rdfs:subClassOf ?restriction .
+            ?restriction owl:onProperty vcard:hasLanguageTag ;
+                         owl:someValuesFrom bcp47:LanguageTag .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#cq-publication-not-language> a cq:Question ;
+    cq:id "publication-not-language" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix vcard: <https://hiltonroscoe.com/ns/gufo/vcard#> .
+        vcard:rfc6350 a vcard:VCardFormat .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#cq-property-not-card> a cq:Question ;
+    cq:id "property-not-card" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left vcard:PropertyOccurrence ;
+    cq:right vcard:VCard .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#cq-value-not-card> a cq:Question ;
+    cq:id "value-not-card" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left vcard:DataValue ;
+    cq:right vcard:VCard .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#cq-org-forbids-member> a cq:Question ;
+    cq:id "organization-forbids-member" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix vcard: <https://hiltonroscoe.com/ns/gufo/vcard#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        vcard:hasProperty a owl:ObjectProperty .
+        vcard:sampleOrg vcard:hasProperty vcard:extraMember .
+        vcard:extraMember a vcard:Member .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#cq-xml-not-element> a cq:Question ;
+    cq:id "xml-property-not-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix vcard: <https://hiltonroscoe.com/ns/gufo/vcard#> .
+        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+        vcard:sampleXml a vcard:XmlProperty , xml1:Element .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#cq-resource-not-uri> a cq:Question ;
+    cq:id "resource-not-uri" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix vcard: <https://hiltonroscoe.com/ns/gufo/vcard#> .
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        vcard:sampleDepicted a uri:URI .
+        """ .

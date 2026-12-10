@@ -1,0 +1,7 @@
+{
+  "title": "vCard",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "card": "vcard.ttl"
+  }
+}

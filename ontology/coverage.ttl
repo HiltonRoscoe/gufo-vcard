@@ -1,0 +1,509 @@
+@prefix vcard: <https://hiltonroscoe.com/ns/gufo/vcard#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#coverage> a owl:Ontology ;
+    dc:title "gUFO-vCard clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+vcard:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The introduction identifies the memo. It adds no class beyond the publication and the language defined in later sections."@en .
+
+vcard:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 2 adopts the March 1997 reading of RFC 2119. https://hiltonroscoe.com/ns/gufo/markup#requirement-levels models BCP 14 as clarified by RFC 8174, which is a later document. The cited edition and the modeled edition differ, so this ontology does not import that module as a vCard constraint. The citation record is ontology/references.ttl. The 8174 uppercase-only rule is not a vCard axiom. The UTF-8 module imports the requirement-level vocabulary for its own owner."@en .
+
+vcard:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:VCard .
+
+vcard:Coverage-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:VCardStream .
+
+vcard:Coverage-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Folding keeps a multi-octet character contiguous and puts at least one character on the folded line. That is a rewrite of a character sequence. OWL 2 DL does not state the rewrite."@en .
+
+vcard:Coverage-3-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The vcard production, the rule that the VERSION line is the line after BEGIN, and case-insensitive property names are a match over a character sequence. OWL 2 DL does not state that induction. Qualified cardinalities on vcard:VCard restate the cardinality table. Verified erratum 3136 reports an inconsistent character class for QSAFE-CHAR, SAFE-CHAR, and VALUE-CHAR, so that class is not axiomatized. vCard productions are individuals of abnf:Rule."@en .
+
+vcard:Coverage-3-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Escaping COMMA, SEMICOLON, BACKSLASH, and NEWLINE, and keeping a compound property on one content line, are character substitutions. OWL 2 DL does not state those substitutions."@en .
+
+vcard:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:DataValue .
+
+vcard:Coverage-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A line break inside a text value is the two-character sequence backslash and n. That is a character substitution. OWL 2 DL does not state it. vcard:TextValue is the value, not that substitution."@en .
+
+vcard:Coverage-4-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:ExternalResource .
+
+vcard:Coverage-4-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Date and time values use only the basic format of ISO 8601:2004. The basic format is a character profile. OWL 2 DL does not state which strings are basic-format dates. The value classes name the forms."@en .
+
+vcard:Coverage-4-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This date or time form is a character profile of ISO 8601. OWL 2 DL does not state which character strings match that profile. The value class is declared so a property can name the form. Reduced accuracy is permitted, expanded representation is forbidden, and truncation follows ISO 8601:2000. Verified erratum 3484 only points at that ISO clause."@en .
+
+vcard:Coverage-4-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This date or time form is a character profile of ISO 8601. OWL 2 DL does not state which character strings match that profile. The value class is declared so a property can name the form."@en .
+
+vcard:Coverage-4-3-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This date or time form is a character profile of ISO 8601. OWL 2 DL does not state which character strings match that profile. The value class is declared so a property can name the form."@en .
+
+vcard:Coverage-4-3-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This date or time form is a character profile of ISO 8601. OWL 2 DL does not state which character strings match that profile. The value class is declared so a property can name the form."@en .
+
+vcard:Coverage-4-3-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This date or time form is a character profile of ISO 8601. OWL 2 DL does not state which character strings match that profile. The value class is declared so a property can name the form."@en .
+
+vcard:Coverage-4-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:BooleanValue .
+
+vcard:Coverage-4-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:IntegerValue .
+
+vcard:Coverage-4-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A float value must be at least as precise as IEEE 754 binary64. That precision is not an OWL 2 datatype facet. vcard:FloatValue names the value. IEEE 754-2008 is cited and not imported."@en .
+
+vcard:Coverage-4-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A UTC offset uses the ISO 8601 basic format, a sign and four digits. That profile is a character constraint. OWL 2 DL does not state it. vcard:UtcOffsetValue names the value."@en .
+
+vcard:Coverage-4-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:hasLanguageTag .
+
+vcard:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A parameter value that contains a colon, semicolon, or comma is written as a quoted string, a parameter value contains no DQUOTE, and an application ignores an x-param or iana-param it does not recognize. The first two are character constraints. The third is application behavior. OWL 2 DL does not state them. vcard:ParameterOccurrence is the mode a parameter is."@en .
+
+vcard:Coverage-5-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:LanguageParameter .
+
+vcard:Coverage-5-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A predefined VALUE token is not repeated in a comma-separated list, except on N, NICKNAME, ADR, and CATEGORIES. That limit is a constraint on a character list. OWL 2 DL does not state the list."@en .
+
+vcard:Coverage-5-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "vcard:preferenceRank is an integer from 1 to 100. A missing PREF is read as least preferred, and a rank is not interpreted on its own. Those two readings compare property instances. OWL 2 DL does not state a default for a missing mode."@en .
+
+vcard:Coverage-5-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A property instance without ALTID is not an alternative representation of another instance. That is a comparison across instances. OWL 2 DL does not state the comparison."@en .
+
+vcard:Coverage-5-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:PidParameter .
+
+vcard:Coverage-5-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:TypeParameter .
+
+vcard:Coverage-5-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:MediaTypeParameter .
+
+vcard:Coverage-5-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation ignores a CALSCALE token it does not understand. That is application behavior. OWL 2 DL does not state an ignore rule. vcard:CalscaleParameter is the mode."@en .
+
+vcard:Coverage-5-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SORT-AS has at most as many comma-separated items as the property value has components. That is a count of list items. OWL 2 DL does not state the count."@en .
+
+vcard:Coverage-5-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:GeoParameter .
+
+vcard:Coverage-5-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:TzParameter .
+
+vcard:Coverage-6-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Begin .
+
+vcard:Coverage-6-1-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:End .
+
+vcard:Coverage-6-1-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Source .
+
+vcard:Coverage-6-1-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "vcard:OrganizationCard states no MEMBER. A registration document for a new KIND token must say which properties apply, and a missing KIND is read as individual. The registration document and that default are not class axioms. The four defined tokens are individuals of vcard:KindValue. The set stays open for iana-token and x-name."@en .
+
+vcard:Coverage-6-1-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:XmlProperty .
+
+vcard:Coverage-6-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:FormattedName .
+
+vcard:Coverage-6-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Name .
+
+vcard:Coverage-6-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Nickname .
+
+vcard:Coverage-6-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Photo .
+
+vcard:Coverage-6-2-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Birthday .
+
+vcard:Coverage-6-2-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Anniversary .
+
+vcard:Coverage-6-2-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Gender .
+
+vcard:Coverage-6-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "ADR components occupy fixed positions, and a missing component still keeps its separator. Those positions are a character encoding. OWL 2 DL does not state the positions. vcard:Address is the property and its value is a vcard:StructuredTextValue."@en .
+
+vcard:Coverage-6-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Telephone .
+
+vcard:Coverage-6-4-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Email .
+
+vcard:Coverage-6-4-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:InstantMessaging .
+
+vcard:Coverage-6-4-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Language .
+
+vcard:Coverage-6-5-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:TimeZone .
+
+vcard:Coverage-6-5-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.5.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Geo .
+
+vcard:Coverage-6-6-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.6.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Title .
+
+vcard:Coverage-6-6-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.6.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Role .
+
+vcard:Coverage-6-6-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.6.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Logo .
+
+vcard:Coverage-6-6-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.6.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:OrganizationName .
+
+vcard:Coverage-6-6-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.6.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Member .
+
+vcard:Coverage-6-6-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.6.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Related .
+
+vcard:Coverage-6-7-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.7.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Categories .
+
+vcard:Coverage-6-7-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.7.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Note .
+
+vcard:Coverage-6-7-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.7.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:ProductIdentifier .
+
+vcard:Coverage-6-7-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.7.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Revision .
+
+vcard:Coverage-6-7-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.7.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Sound .
+
+vcard:Coverage-6-7-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.7.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Uid .
+
+vcard:Coverage-6-7-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.7.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:ClientPidMap .
+
+vcard:Coverage-6-7-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.7.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Url .
+
+vcard:Coverage-6-7-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.7.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "vcard:VCard has exactly one vcard:Version and that version's value is vcard:versionFour. The same section requires the VERSION line to be the line immediately after BEGIN. That line order is a character sequence. OWL 2 DL does not state the order."@en .
+
+vcard:Coverage-6-8-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.8.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:Key .
+
+vcard:Coverage-6-9-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.9.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:FreeBusyUrl .
+
+vcard:Coverage-6-9-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.9.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:CalendarAddressUri .
+
+vcard:Coverage-6-9-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.9.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:CalendarUri .
+
+vcard:Coverage-6-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy vcard:ExperimentalName , vcard:IanaRegisteredName .
+
+vcard:Coverage-7-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Two vCards whose UID values are equivalent must be matched. That match is an algorithm over a pair of cards. OWL 2 DL does not state the algorithm."@en .
+
+vcard:Coverage-7-1-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Matching property instances by name, cardinality, and PID, and keeping CLIENTPIDMAP consistent, is an algorithm over a pair of cards. OWL 2 DL does not state the algorithm."@en .
+
+vcard:Coverage-7-1-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Two PID parameters match when a pair of their values is the same global identifier. That match is an algorithm. OWL 2 DL does not state it."@en .
+
+vcard:Coverage-7-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is an example of classes already declared. It adds no further constraint."@en .
+
+vcard:Coverage-7-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is an example of classes already declared. It adds no further constraint."@en .
+
+vcard:Coverage-7-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is an example of classes already declared. It adds no further constraint."@en .
+
+vcard:Coverage-7-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is an example of classes already declared. It adds no further constraint."@en .
+
+vcard:Coverage-7-2-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is an example of classes already declared. It adds no further constraint."@en .
+
+vcard:Coverage-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is an example of classes already declared. It adds no further constraint."@en .
+
+vcard:Coverage-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section discusses untrusted contact data, privacy, and which information an implementation might withhold. It states no syntax class."@en .
+
+vcard:Coverage-10-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The text/vcard media type, its version parameter, and the rule that the body is UTF-8 are a MIME registration. The charset of a stream is already vcard:VCardStream. The registration record is not an OWL class."@en .
+
+vcard:Coverage-10-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A new vCard element is registered by designated-expert review and an RFC. A change to an existing value type or to a Standards Track element requires a Standards Track RFC. That procedure is not an OWL class."@en .
+
+vcard:Coverage-10-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A vendor token is a naming convention for experimental names. The name is vcard:ExperimentalName. The registration convention is not a further axiom."@en .
+
+vcard:Coverage-10-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is a registration template. The fields an RFC fills in are a document shape, not a class of a vCard."@en .
+
+vcard:Coverage-10-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is a registration template. The fields an RFC fills in are a document shape, not a class of a vCard."@en .
+
+vcard:Coverage-10-2-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is a registration template. The fields an RFC fills in are a document shape, not a class of a vCard."@en .
+
+vcard:Coverage-10-2-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is a registration template. The fields an RFC fills in are a document shape, not a class of a vCard."@en .
+
+vcard:Coverage-10-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section lists an IANA registry of tokens. The tokens this memo defines are the property and parameter classes. Tokens added to the registry later are not a closed enumeration."@en .
+
+vcard:Coverage-10-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section lists an IANA registry of tokens. The tokens this memo defines are the property and parameter classes. Tokens added to the registry later are not a closed enumeration."@en .
+
+vcard:Coverage-10-3-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section lists an IANA registry of tokens. The tokens this memo defines are the property and parameter classes. Tokens added to the registry later are not a closed enumeration."@en .
+
+vcard:Coverage-10-3-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section lists an IANA registry of tokens. The tokens this memo defines are the property and parameter classes. Tokens added to the registry later are not a closed enumeration."@en .
+
+vcard:Coverage-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Acknowledgments name contributors. They add no constraint."@en .
+
+vcard:Coverage-12-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The normative citations are the publication individuals in ontology/references.ttl. A T4 citation is not an import and not a class of the cited document. A T5 citation is the import named in the card-module comment."@en .
+
+vcard:Coverage-12-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The informative citations, including the obsoleted vCard texts, are publication individuals. They are not imports and not classes."@en .
+
+vcard:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix A compares this memo with RFC 2425 and RFC 2426. The comparison is history. It adds no constraint that the property sections do not already state."@en .
+
+vcard:Coverage-A-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix A.1 summarizes the new grammar of a vCard. The grammar match is the limit recorded for section 3.3. This appendix adds no further constraint."@en .
+
+vcard:Coverage-A-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix A.2 lists features removed from the earlier vCard texts. A removed feature is not a class of this edition."@en .
+
+vcard:Coverage-A-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix A.3 lists properties and parameters added in this edition. Those constructs are the classes in sections 5 and 6. This appendix adds no further constraint."@en .
