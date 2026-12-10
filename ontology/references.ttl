@@ -1,0 +1,101 @@
+@prefix vcard: <https://hiltonroscoe.com/ns/gufo/vcard#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. Not loaded by the reasoner.
+# T2: RFC 2119 March 1997 is not the BCP 14 reading clarified by RFC 8174.
+# The card module does not import the requirement-level vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/vcard#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-vCard citation records"@en ;
+    rdfs:comment "Bibliographic individuals for the reference rows. This file is not a gate input."@en .
+
+vcard:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119, March 1997" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> .
+
+<https://hiltonroscoe.com/ns/gufo/markup#requirement-levels>
+    cit:modeledEdition "BCP 14 (RFC 2119 as clarified by RFC 8174)" .
+
+vcard:rfc5234 a markup:ReferencedPublication ;
+    rdfs:label "RFC 5234"@en ;
+    cit:citedEdition "RFC 5234, STD 68, January 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/abnf#> .
+<https://hiltonroscoe.com/ns/gufo/abnf#> cit:modeledEdition "RFC 5234, STD 68, January 2008" .
+
+vcard:rfc3986 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3986"@en ;
+    cit:citedEdition "RFC 3986, STD 66, January 2005" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uri#> .
+<https://hiltonroscoe.com/ns/gufo/uri#> cit:modeledEdition "RFC 3986, STD 66, January 2005" .
+
+vcard:rfc3629 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3629"@en ;
+    cit:citedEdition "RFC 3629, STD 63, November 2003" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/utf8#well-formedness> .
+<https://hiltonroscoe.com/ns/gufo/utf8#well-formedness> cit:modeledEdition "RFC 3629, STD 63, November 2003" .
+
+vcard:rfc5646 a markup:ReferencedPublication ;
+    rdfs:label "RFC 5646"@en ;
+    cit:citedEdition "RFC 5646, September 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/bcp47#grammar> .
+<https://hiltonroscoe.com/ns/gufo/bcp47#grammar> cit:modeledEdition "RFC 5646, September 2009" .
+
+vcard:xml10 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 Fifth Edition"@en ;
+    cit:citedEdition "XML 1.0 Fifth Edition, 26 November 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+vcard:rfc2045 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2045"@en .
+vcard:rfc2046 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2046"@en .
+vcard:rfc2739 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2739"@en .
+vcard:rfc3966 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3966"@en .
+vcard:rfc4122 a markup:ReferencedPublication ;
+    rdfs:label "RFC 4122"@en .
+vcard:rfc4288 a markup:ReferencedPublication ;
+    rdfs:label "RFC 4288"@en .
+vcard:rfc5322 a markup:ReferencedPublication ;
+    rdfs:label "RFC 5322"@en .
+vcard:rfc5545 a markup:ReferencedPublication ;
+    rdfs:label "RFC 5545"@en .
+vcard:rfc5546 a markup:ReferencedPublication ;
+    rdfs:label "RFC 5546"@en .
+vcard:rfc5870 a markup:ReferencedPublication ;
+    rdfs:label "RFC 5870"@en .
+vcard:rfc6351 a markup:ReferencedPublication ;
+    rdfs:label "RFC 6351"@en .
+vcard:x520 a markup:ReferencedPublication ;
+    rdfs:label "CCITT Recommendation X.520 (1988)"@en .
+vcard:ieee754 a markup:ReferencedPublication ;
+    rdfs:label "IEEE 754-2008"@en .
+vcard:iso8601-2000 a markup:ReferencedPublication ;
+    rdfs:label "ISO 8601:2000"@en .
+vcard:iso8601-2004 a markup:ReferencedPublication ;
+    rdfs:label "ISO 8601:2004"@en .
+vcard:iso10646 a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646"@en .
+vcard:xfn a markup:ReferencedPublication ;
+    rdfs:label "XFN"@en .
+vcard:rfc2425 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2425"@en .
+vcard:rfc2426 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2426"@en .
+vcard:rfc4770 a markup:ReferencedPublication ;
+    rdfs:label "RFC 4770"@en .
+vcard:rfc6868 a markup:ReferencedPublication ;
+    rdfs:label "RFC 6868"@en .
+vcard:rfc9554 a markup:ReferencedPublication ;
+    rdfs:label "RFC 9554"@en .
+vcard:rfc9555 a markup:ReferencedPublication ;
+    rdfs:label "RFC 9555"@en .

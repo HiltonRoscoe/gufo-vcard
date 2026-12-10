@@ -1,0 +1,412 @@
+@prefix vcard: <https://hiltonroscoe.com/ns/gufo/vcard#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#card-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/vcard/card#> ;
+    dc:title "gUFO-vCard examples"@en ;
+    rdfs:comment "Examples for the card module. Productions are individuals of abnf:Rule. The character match is not restated."@en .
+
+vcard:rfc6350 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "RFC 6350"@en ;
+    markup:defines vcard:vcardFormat .
+
+vcard:vcardFormat a vcard:VCardFormat ;
+    rdfs:label "vCard format"@en .
+
+vcard:rule-vcard-entity a abnf:Rule ; rdfs:label "vcard-entity"@en .
+vcard:rule-vcard a abnf:Rule ; rdfs:label "vcard"@en .
+vcard:rule-contentline a abnf:Rule ; rdfs:label "contentline"@en .
+vcard:rule-group a abnf:Rule ; rdfs:label "group"@en .
+vcard:rule-name a abnf:Rule ; rdfs:label "name"@en .
+vcard:rule-iana-token a abnf:Rule ; rdfs:label "iana-token"@en .
+vcard:rule-x-name a abnf:Rule ; rdfs:label "x-name"@en .
+vcard:rule-param a abnf:Rule ; rdfs:label "param"@en .
+vcard:rule-param-value a abnf:Rule ; rdfs:label "param-value"@en .
+vcard:rule-any-param a abnf:Rule ; rdfs:label "any-param"@en .
+vcard:rule-NON-ASCII a abnf:Rule ; rdfs:label "NON-ASCII"@en .
+vcard:rule-QSAFE-CHAR a abnf:Rule ; rdfs:label "QSAFE-CHAR"@en .
+vcard:rule-SAFE-CHAR a abnf:Rule ; rdfs:label "SAFE-CHAR"@en .
+vcard:rule-VALUE-CHAR a abnf:Rule ; rdfs:label "VALUE-CHAR"@en .
+vcard:rule-value a abnf:Rule ; rdfs:label "value"@en .
+vcard:rule-text a abnf:Rule ; rdfs:label "text"@en .
+vcard:rule-TEXT-CHAR a abnf:Rule ; rdfs:label "TEXT-CHAR"@en .
+vcard:rule-component a abnf:Rule ; rdfs:label "component"@en .
+vcard:rule-list-component a abnf:Rule ; rdfs:label "list-component"@en .
+vcard:rule-text-list a abnf:Rule ; rdfs:label "text-list"@en .
+vcard:rule-date-list a abnf:Rule ; rdfs:label "date-list"@en .
+vcard:rule-time-list a abnf:Rule ; rdfs:label "time-list"@en .
+vcard:rule-date-time-list a abnf:Rule ; rdfs:label "date-time-list"@en .
+vcard:rule-date-and-or-time-list a abnf:Rule ; rdfs:label "date-and-or-time-list"@en .
+vcard:rule-timestamp-list a abnf:Rule ; rdfs:label "timestamp-list"@en .
+vcard:rule-integer-list a abnf:Rule ; rdfs:label "integer-list"@en .
+vcard:rule-float-list a abnf:Rule ; rdfs:label "float-list"@en .
+vcard:rule-boolean a abnf:Rule ; rdfs:label "boolean"@en .
+vcard:rule-integer a abnf:Rule ; rdfs:label "integer"@en .
+vcard:rule-float a abnf:Rule ; rdfs:label "float"@en .
+vcard:rule-sign a abnf:Rule ; rdfs:label "sign"@en .
+vcard:rule-year a abnf:Rule ; rdfs:label "year"@en .
+vcard:rule-month a abnf:Rule ; rdfs:label "month"@en .
+vcard:rule-day a abnf:Rule ; rdfs:label "day"@en .
+vcard:rule-hour a abnf:Rule ; rdfs:label "hour"@en .
+vcard:rule-minute a abnf:Rule ; rdfs:label "minute"@en .
+vcard:rule-second a abnf:Rule ; rdfs:label "second"@en .
+vcard:rule-zone a abnf:Rule ; rdfs:label "zone"@en .
+vcard:rule-utc-designator a abnf:Rule ; rdfs:label "utc-designator"@en .
+vcard:rule-date a abnf:Rule ; rdfs:label "date"@en .
+vcard:rule-date-noreduc a abnf:Rule ; rdfs:label "date-noreduc"@en .
+vcard:rule-date-complete a abnf:Rule ; rdfs:label "date-complete"@en .
+vcard:rule-time a abnf:Rule ; rdfs:label "time"@en .
+vcard:rule-time-notrunc a abnf:Rule ; rdfs:label "time-notrunc"@en .
+vcard:rule-time-complete a abnf:Rule ; rdfs:label "time-complete"@en .
+vcard:rule-time-designator a abnf:Rule ; rdfs:label "time-designator"@en .
+vcard:rule-date-time a abnf:Rule ; rdfs:label "date-time"@en .
+vcard:rule-timestamp a abnf:Rule ; rdfs:label "timestamp"@en .
+vcard:rule-date-and-or-time a abnf:Rule ; rdfs:label "date-and-or-time"@en .
+vcard:rule-utc-offset a abnf:Rule ; rdfs:label "utc-offset"@en .
+vcard:rule-Language-Tag a abnf:Rule ; rdfs:label "Language-Tag"@en .
+vcard:rule-iana-valuespec a abnf:Rule ; rdfs:label "iana-valuespec"@en .
+vcard:rule-language-param a abnf:Rule ; rdfs:label "language-param"@en .
+vcard:rule-value-param a abnf:Rule ; rdfs:label "value-param"@en .
+vcard:rule-value-type a abnf:Rule ; rdfs:label "value-type"@en .
+vcard:rule-pref-param a abnf:Rule ; rdfs:label "pref-param"@en .
+vcard:rule-altid-param a abnf:Rule ; rdfs:label "altid-param"@en .
+vcard:rule-pid-param a abnf:Rule ; rdfs:label "pid-param"@en .
+vcard:rule-pid-value a abnf:Rule ; rdfs:label "pid-value"@en .
+vcard:rule-type-param a abnf:Rule ; rdfs:label "type-param"@en .
+vcard:rule-type-value a abnf:Rule ; rdfs:label "type-value"@en .
+vcard:rule-mediatype-param a abnf:Rule ; rdfs:label "mediatype-param"@en .
+vcard:rule-mediatype a abnf:Rule ; rdfs:label "mediatype"@en .
+vcard:rule-calscale-param a abnf:Rule ; rdfs:label "calscale-param"@en .
+vcard:rule-calscale-value a abnf:Rule ; rdfs:label "calscale-value"@en .
+vcard:rule-sort-as-param a abnf:Rule ; rdfs:label "sort-as-param"@en .
+vcard:rule-sort-as-value a abnf:Rule ; rdfs:label "sort-as-value"@en .
+vcard:rule-geo-parameter a abnf:Rule ; rdfs:label "geo-parameter"@en .
+vcard:rule-tz-parameter a abnf:Rule ; rdfs:label "tz-parameter"@en .
+vcard:rule-BEGIN-param a abnf:Rule ; rdfs:label "BEGIN-param"@en .
+vcard:rule-BEGIN-value a abnf:Rule ; rdfs:label "BEGIN-value"@en .
+vcard:rule-END-param a abnf:Rule ; rdfs:label "END-param"@en .
+vcard:rule-END-value a abnf:Rule ; rdfs:label "END-value"@en .
+vcard:rule-SOURCE-param a abnf:Rule ; rdfs:label "SOURCE-param"@en .
+vcard:rule-SOURCE-value a abnf:Rule ; rdfs:label "SOURCE-value"@en .
+vcard:rule-KIND-param a abnf:Rule ; rdfs:label "KIND-param"@en .
+vcard:rule-KIND-value a abnf:Rule ; rdfs:label "KIND-value"@en .
+vcard:rule-XML-param a abnf:Rule ; rdfs:label "XML-param"@en .
+vcard:rule-XML-value a abnf:Rule ; rdfs:label "XML-value"@en .
+vcard:rule-FN-param a abnf:Rule ; rdfs:label "FN-param"@en .
+vcard:rule-FN-value a abnf:Rule ; rdfs:label "FN-value"@en .
+vcard:rule-N-param a abnf:Rule ; rdfs:label "N-param"@en .
+vcard:rule-N-value a abnf:Rule ; rdfs:label "N-value"@en .
+vcard:rule-NICKNAME-param a abnf:Rule ; rdfs:label "NICKNAME-param"@en .
+vcard:rule-NICKNAME-value a abnf:Rule ; rdfs:label "NICKNAME-value"@en .
+vcard:rule-PHOTO-param a abnf:Rule ; rdfs:label "PHOTO-param"@en .
+vcard:rule-PHOTO-value a abnf:Rule ; rdfs:label "PHOTO-value"@en .
+vcard:rule-BDAY-param a abnf:Rule ; rdfs:label "BDAY-param"@en .
+vcard:rule-BDAY-value a abnf:Rule ; rdfs:label "BDAY-value"@en .
+vcard:rule-BDAY-param-date a abnf:Rule ; rdfs:label "BDAY-param-date"@en .
+vcard:rule-BDAY-param-text a abnf:Rule ; rdfs:label "BDAY-param-text"@en .
+vcard:rule-ANNIVERSARY-param a abnf:Rule ; rdfs:label "ANNIVERSARY-param"@en .
+vcard:rule-ANNIVERSARY-value a abnf:Rule ; rdfs:label "ANNIVERSARY-value"@en .
+vcard:rule-GENDER-param a abnf:Rule ; rdfs:label "GENDER-param"@en .
+vcard:rule-GENDER-value a abnf:Rule ; rdfs:label "GENDER-value"@en .
+vcard:rule-sex a abnf:Rule ; rdfs:label "sex"@en .
+vcard:rule-label-param a abnf:Rule ; rdfs:label "label-param"@en .
+vcard:rule-ADR-param a abnf:Rule ; rdfs:label "ADR-param"@en .
+vcard:rule-ADR-value a abnf:Rule ; rdfs:label "ADR-value"@en .
+vcard:rule-ADR-component-pobox a abnf:Rule ; rdfs:label "ADR-component-pobox"@en .
+vcard:rule-ADR-component-ext a abnf:Rule ; rdfs:label "ADR-component-ext"@en .
+vcard:rule-ADR-component-street a abnf:Rule ; rdfs:label "ADR-component-street"@en .
+vcard:rule-ADR-component-locality a abnf:Rule ; rdfs:label "ADR-component-locality"@en .
+vcard:rule-ADR-component-region a abnf:Rule ; rdfs:label "ADR-component-region"@en .
+vcard:rule-ADR-component-code a abnf:Rule ; rdfs:label "ADR-component-code"@en .
+vcard:rule-ADR-component-country a abnf:Rule ; rdfs:label "ADR-component-country"@en .
+vcard:rule-TYPE a abnf:Rule ; rdfs:label "TYPE"@en .
+vcard:rule-TEL-param a abnf:Rule ; rdfs:label "TEL-param"@en .
+vcard:rule-TEL-value a abnf:Rule ; rdfs:label "TEL-value"@en .
+vcard:rule-TEL-text-param a abnf:Rule ; rdfs:label "TEL-text-param"@en .
+vcard:rule-TEL-text-value a abnf:Rule ; rdfs:label "TEL-text-value"@en .
+vcard:rule-TEL-uri-param a abnf:Rule ; rdfs:label "TEL-uri-param"@en .
+vcard:rule-TEL-uri-value a abnf:Rule ; rdfs:label "TEL-uri-value"@en .
+vcard:rule-type-param-tel a abnf:Rule ; rdfs:label "type-param-tel"@en .
+vcard:rule-EMAIL-param a abnf:Rule ; rdfs:label "EMAIL-param"@en .
+vcard:rule-EMAIL-value a abnf:Rule ; rdfs:label "EMAIL-value"@en .
+vcard:rule-IMPP-param a abnf:Rule ; rdfs:label "IMPP-param"@en .
+vcard:rule-IMPP-value a abnf:Rule ; rdfs:label "IMPP-value"@en .
+vcard:rule-LANG-param a abnf:Rule ; rdfs:label "LANG-param"@en .
+vcard:rule-LANG-value a abnf:Rule ; rdfs:label "LANG-value"@en .
+vcard:rule-TZ-param a abnf:Rule ; rdfs:label "TZ-param"@en .
+vcard:rule-TZ-value a abnf:Rule ; rdfs:label "TZ-value"@en .
+vcard:rule-GEO-param a abnf:Rule ; rdfs:label "GEO-param"@en .
+vcard:rule-GEO-value a abnf:Rule ; rdfs:label "GEO-value"@en .
+vcard:rule-TITLE-param a abnf:Rule ; rdfs:label "TITLE-param"@en .
+vcard:rule-TITLE-value a abnf:Rule ; rdfs:label "TITLE-value"@en .
+vcard:rule-ROLE-param a abnf:Rule ; rdfs:label "ROLE-param"@en .
+vcard:rule-ROLE-value a abnf:Rule ; rdfs:label "ROLE-value"@en .
+vcard:rule-LOGO-param a abnf:Rule ; rdfs:label "LOGO-param"@en .
+vcard:rule-LOGO-value a abnf:Rule ; rdfs:label "LOGO-value"@en .
+vcard:rule-ORG-param a abnf:Rule ; rdfs:label "ORG-param"@en .
+vcard:rule-ORG-value a abnf:Rule ; rdfs:label "ORG-value"@en .
+vcard:rule-MEMBER-param a abnf:Rule ; rdfs:label "MEMBER-param"@en .
+vcard:rule-MEMBER-value a abnf:Rule ; rdfs:label "MEMBER-value"@en .
+vcard:rule-RELATED-param a abnf:Rule ; rdfs:label "RELATED-param"@en .
+vcard:rule-RELATED-value a abnf:Rule ; rdfs:label "RELATED-value"@en .
+vcard:rule-RELATED-param-uri a abnf:Rule ; rdfs:label "RELATED-param-uri"@en .
+vcard:rule-RELATED-param-text a abnf:Rule ; rdfs:label "RELATED-param-text"@en .
+vcard:rule-type-param-related a abnf:Rule ; rdfs:label "type-param-related"@en .
+vcard:rule-related-type-value a abnf:Rule ; rdfs:label "related-type-value"@en .
+vcard:rule-CATEGORIES-param a abnf:Rule ; rdfs:label "CATEGORIES-param"@en .
+vcard:rule-CATEGORIES-value a abnf:Rule ; rdfs:label "CATEGORIES-value"@en .
+vcard:rule-NOTE-param a abnf:Rule ; rdfs:label "NOTE-param"@en .
+vcard:rule-NOTE-value a abnf:Rule ; rdfs:label "NOTE-value"@en .
+vcard:rule-PRODID-param a abnf:Rule ; rdfs:label "PRODID-param"@en .
+vcard:rule-PRODID-value a abnf:Rule ; rdfs:label "PRODID-value"@en .
+vcard:rule-REV-param a abnf:Rule ; rdfs:label "REV-param"@en .
+vcard:rule-REV-value a abnf:Rule ; rdfs:label "REV-value"@en .
+vcard:rule-SOUND-param a abnf:Rule ; rdfs:label "SOUND-param"@en .
+vcard:rule-SOUND-value a abnf:Rule ; rdfs:label "SOUND-value"@en .
+vcard:rule-UID-param a abnf:Rule ; rdfs:label "UID-param"@en .
+vcard:rule-UID-value a abnf:Rule ; rdfs:label "UID-value"@en .
+vcard:rule-UID-uri-param a abnf:Rule ; rdfs:label "UID-uri-param"@en .
+vcard:rule-UID-uri-value a abnf:Rule ; rdfs:label "UID-uri-value"@en .
+vcard:rule-UID-text-param a abnf:Rule ; rdfs:label "UID-text-param"@en .
+vcard:rule-UID-text-value a abnf:Rule ; rdfs:label "UID-text-value"@en .
+vcard:rule-CLIENTPIDMAP-param a abnf:Rule ; rdfs:label "CLIENTPIDMAP-param"@en .
+vcard:rule-CLIENTPIDMAP-value a abnf:Rule ; rdfs:label "CLIENTPIDMAP-value"@en .
+vcard:rule-URL-param a abnf:Rule ; rdfs:label "URL-param"@en .
+vcard:rule-URL-value a abnf:Rule ; rdfs:label "URL-value"@en .
+vcard:rule-VERSION-param a abnf:Rule ; rdfs:label "VERSION-param"@en .
+vcard:rule-VERSION-value a abnf:Rule ; rdfs:label "VERSION-value"@en .
+vcard:rule-KEY-param a abnf:Rule ; rdfs:label "KEY-param"@en .
+vcard:rule-KEY-value a abnf:Rule ; rdfs:label "KEY-value"@en .
+vcard:rule-KEY-uri-param a abnf:Rule ; rdfs:label "KEY-uri-param"@en .
+vcard:rule-KEY-uri-value a abnf:Rule ; rdfs:label "KEY-uri-value"@en .
+vcard:rule-KEY-text-param a abnf:Rule ; rdfs:label "KEY-text-param"@en .
+vcard:rule-KEY-text-value a abnf:Rule ; rdfs:label "KEY-text-value"@en .
+vcard:rule-FBURL-param a abnf:Rule ; rdfs:label "FBURL-param"@en .
+vcard:rule-FBURL-value a abnf:Rule ; rdfs:label "FBURL-value"@en .
+vcard:rule-CALADRURI-param a abnf:Rule ; rdfs:label "CALADRURI-param"@en .
+vcard:rule-CALADRURI-value a abnf:Rule ; rdfs:label "CALADRURI-value"@en .
+vcard:rule-CALURI-param a abnf:Rule ; rdfs:label "CALURI-param"@en .
+vcard:rule-CALURI-value a abnf:Rule ; rdfs:label "CALURI-value"@en .
+
+vcard:vcardFormat vcard:hasProduction
+    vcard:rule-vcard-entity ,
+    vcard:rule-vcard ,
+    vcard:rule-contentline ,
+    vcard:rule-group ,
+    vcard:rule-name ,
+    vcard:rule-iana-token ,
+    vcard:rule-x-name ,
+    vcard:rule-param ,
+    vcard:rule-param-value ,
+    vcard:rule-any-param ,
+    vcard:rule-NON-ASCII ,
+    vcard:rule-QSAFE-CHAR ,
+    vcard:rule-SAFE-CHAR ,
+    vcard:rule-VALUE-CHAR ,
+    vcard:rule-value ,
+    vcard:rule-text ,
+    vcard:rule-TEXT-CHAR ,
+    vcard:rule-component ,
+    vcard:rule-list-component ,
+    vcard:rule-text-list ,
+    vcard:rule-date-list ,
+    vcard:rule-time-list ,
+    vcard:rule-date-time-list ,
+    vcard:rule-date-and-or-time-list ,
+    vcard:rule-timestamp-list ,
+    vcard:rule-integer-list ,
+    vcard:rule-float-list ,
+    vcard:rule-boolean ,
+    vcard:rule-integer ,
+    vcard:rule-float ,
+    vcard:rule-sign ,
+    vcard:rule-year ,
+    vcard:rule-month ,
+    vcard:rule-day ,
+    vcard:rule-hour ,
+    vcard:rule-minute ,
+    vcard:rule-second ,
+    vcard:rule-zone ,
+    vcard:rule-utc-designator ,
+    vcard:rule-date ,
+    vcard:rule-date-noreduc ,
+    vcard:rule-date-complete ,
+    vcard:rule-time ,
+    vcard:rule-time-notrunc ,
+    vcard:rule-time-complete ,
+    vcard:rule-time-designator ,
+    vcard:rule-date-time ,
+    vcard:rule-timestamp ,
+    vcard:rule-date-and-or-time ,
+    vcard:rule-utc-offset ,
+    vcard:rule-Language-Tag ,
+    vcard:rule-iana-valuespec ,
+    vcard:rule-language-param ,
+    vcard:rule-value-param ,
+    vcard:rule-value-type ,
+    vcard:rule-pref-param ,
+    vcard:rule-altid-param ,
+    vcard:rule-pid-param ,
+    vcard:rule-pid-value ,
+    vcard:rule-type-param ,
+    vcard:rule-type-value ,
+    vcard:rule-mediatype-param ,
+    vcard:rule-mediatype ,
+    vcard:rule-calscale-param ,
+    vcard:rule-calscale-value ,
+    vcard:rule-sort-as-param ,
+    vcard:rule-sort-as-value ,
+    vcard:rule-geo-parameter ,
+    vcard:rule-tz-parameter ,
+    vcard:rule-BEGIN-param ,
+    vcard:rule-BEGIN-value ,
+    vcard:rule-END-param ,
+    vcard:rule-END-value ,
+    vcard:rule-SOURCE-param ,
+    vcard:rule-SOURCE-value ,
+    vcard:rule-KIND-param ,
+    vcard:rule-KIND-value ,
+    vcard:rule-XML-param ,
+    vcard:rule-XML-value ,
+    vcard:rule-FN-param ,
+    vcard:rule-FN-value ,
+    vcard:rule-N-param ,
+    vcard:rule-N-value ,
+    vcard:rule-NICKNAME-param ,
+    vcard:rule-NICKNAME-value ,
+    vcard:rule-PHOTO-param ,
+    vcard:rule-PHOTO-value ,
+    vcard:rule-BDAY-param ,
+    vcard:rule-BDAY-value ,
+    vcard:rule-BDAY-param-date ,
+    vcard:rule-BDAY-param-text ,
+    vcard:rule-ANNIVERSARY-param ,
+    vcard:rule-ANNIVERSARY-value ,
+    vcard:rule-GENDER-param ,
+    vcard:rule-GENDER-value ,
+    vcard:rule-sex ,
+    vcard:rule-label-param ,
+    vcard:rule-ADR-param ,
+    vcard:rule-ADR-value ,
+    vcard:rule-ADR-component-pobox ,
+    vcard:rule-ADR-component-ext ,
+    vcard:rule-ADR-component-street ,
+    vcard:rule-ADR-component-locality ,
+    vcard:rule-ADR-component-region ,
+    vcard:rule-ADR-component-code ,
+    vcard:rule-ADR-component-country ,
+    vcard:rule-TYPE ,
+    vcard:rule-TEL-param ,
+    vcard:rule-TEL-value ,
+    vcard:rule-TEL-text-param ,
+    vcard:rule-TEL-text-value ,
+    vcard:rule-TEL-uri-param ,
+    vcard:rule-TEL-uri-value ,
+    vcard:rule-type-param-tel ,
+    vcard:rule-EMAIL-param ,
+    vcard:rule-EMAIL-value ,
+    vcard:rule-IMPP-param ,
+    vcard:rule-IMPP-value ,
+    vcard:rule-LANG-param ,
+    vcard:rule-LANG-value ,
+    vcard:rule-TZ-param ,
+    vcard:rule-TZ-value ,
+    vcard:rule-GEO-param ,
+    vcard:rule-GEO-value ,
+    vcard:rule-TITLE-param ,
+    vcard:rule-TITLE-value ,
+    vcard:rule-ROLE-param ,
+    vcard:rule-ROLE-value ,
+    vcard:rule-LOGO-param ,
+    vcard:rule-LOGO-value ,
+    vcard:rule-ORG-param ,
+    vcard:rule-ORG-value ,
+    vcard:rule-MEMBER-param ,
+    vcard:rule-MEMBER-value ,
+    vcard:rule-RELATED-param ,
+    vcard:rule-RELATED-value ,
+    vcard:rule-RELATED-param-uri ,
+    vcard:rule-RELATED-param-text ,
+    vcard:rule-type-param-related ,
+    vcard:rule-related-type-value ,
+    vcard:rule-CATEGORIES-param ,
+    vcard:rule-CATEGORIES-value ,
+    vcard:rule-NOTE-param ,
+    vcard:rule-NOTE-value ,
+    vcard:rule-PRODID-param ,
+    vcard:rule-PRODID-value ,
+    vcard:rule-REV-param ,
+    vcard:rule-REV-value ,
+    vcard:rule-SOUND-param ,
+    vcard:rule-SOUND-value ,
+    vcard:rule-UID-param ,
+    vcard:rule-UID-value ,
+    vcard:rule-UID-uri-param ,
+    vcard:rule-UID-uri-value ,
+    vcard:rule-UID-text-param ,
+    vcard:rule-UID-text-value ,
+    vcard:rule-CLIENTPIDMAP-param ,
+    vcard:rule-CLIENTPIDMAP-value ,
+    vcard:rule-URL-param ,
+    vcard:rule-URL-value ,
+    vcard:rule-VERSION-param ,
+    vcard:rule-VERSION-value ,
+    vcard:rule-KEY-param ,
+    vcard:rule-KEY-value ,
+    vcard:rule-KEY-uri-param ,
+    vcard:rule-KEY-uri-value ,
+    vcard:rule-KEY-text-param ,
+    vcard:rule-KEY-text-value ,
+    vcard:rule-FBURL-param ,
+    vcard:rule-FBURL-value ,
+    vcard:rule-CALADRURI-param ,
+    vcard:rule-CALADRURI-value ,
+    vcard:rule-CALURI-param ,
+    vcard:rule-CALURI-value .
+
+vcard:sampleCard a vcard:VCard ;
+    vcard:hasProperty vcard:sampleBegin , vcard:sampleEnd , vcard:sampleVersion , vcard:sampleFn , vcard:samplePhoto .
+
+vcard:sampleBegin a vcard:Begin ;
+    gufo:inheresIn vcard:sampleCard ;
+    vcard:hasDataValue vcard:componentMarker .
+
+vcard:sampleEnd a vcard:End ;
+    gufo:inheresIn vcard:sampleCard ;
+    vcard:hasDataValue vcard:componentMarker .
+
+vcard:sampleVersion a vcard:Version ;
+    gufo:inheresIn vcard:sampleCard ;
+    vcard:hasDataValue vcard:versionFour .
+
+vcard:sampleFnText a vcard:TextValue ;
+    rdfs:label "a formatted name"@en .
+
+vcard:sampleFn a vcard:FormattedName ;
+    gufo:inheresIn vcard:sampleCard ;
+    vcard:hasDataValue vcard:sampleFnText .
+
+vcard:samplePhotoReference a uri:URI ;
+    rdfs:label "a photo URI"@en .
+
+vcard:sampleDepicted a vcard:ExternalResource ;
+    vcard:identifiedBy vcard:samplePhotoReference .
+
+vcard:samplePhoto a vcard:Photo ;
+    gufo:inheresIn vcard:sampleCard ;
+    vcard:hasReference vcard:samplePhotoReference ;
+    vcard:denotes vcard:sampleDepicted .
+
+vcard:sampleOrg a vcard:OrganizationCard ;
+    vcard:hasProperty vcard:sampleOrgKind .
+
+vcard:sampleOrgKind a vcard:KindProperty ;
+    gufo:inheresIn vcard:sampleOrg ;
+    vcard:hasDataValue vcard:organizationKind .

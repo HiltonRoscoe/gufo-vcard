@@ -1,0 +1,853 @@
+@prefix vcard: <https://hiltonroscoe.com/ns/gufo/vcard#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. Modeled edition: RFC 6350, August 2011.
+# The spine imports only http://purl.org/nemo/gufo# and
+# https://hiltonroscoe.com/ns/gufo/markup#. Those two are not table rows.
+# This module imports the owners below. It does not declare alignsWith.
+# No alignsWith triple is asserted: none of these rows is the same idea
+# under a conflicting axiom.
+#
+# T5, same construct. RFC 5234, STD 68, January 2008.
+#   Import https://hiltonroscoe.com/ns/gufo/abnf#language and use abnf:Rule.
+#   vcard:VCardFormat is not abnf:AugmentedBnf. The metalanguage is that class.
+#   A vCard production is an individual of abnf:Rule related by vcard:hasProduction.
+#   The character match is recorded on section 3.3.
+# T5, same construct. RFC 3986, STD 66, January 2005.
+#   Import https://hiltonroscoe.com/ns/gufo/uri# and use uri:URI for the
+#   identifier. Do not declare a second URI class. Section 4.2 says the value
+#   of a URI property is the resource the URI denotes. That resource is
+#   vcard:ExternalResource, not a subclass of uri:URI.
+# T5, same construct. RFC 3629, STD 63, November 2003.
+#   Import https://hiltonroscoe.com/ns/gufo/utf8#well-formedness.
+#   vcard:VCardStream is encoded as a utf8:WellFormedUtf8Sequence.
+#   The card is not the octet sequence. That module imports
+#   https://hiltonroscoe.com/ns/gufo/markup#requirement-levels for its own
+#   owner. This module does not import the requirement-level vocabulary,
+#   and the RFC 8174 reading is not a vCard axiom. See section 2.
+# T5, same construct. RFC 5646, September 2009.
+#   Import https://hiltonroscoe.com/ns/gufo/bcp47#grammar and use
+#   bcp47:LanguageTag. The grammar module also contains RFC 4647 ranges.
+#   This ontology does not use those ranges.
+# T5, narrowing. XML 1.0, Fifth Edition, 26 November 2008.
+#   Import https://hiltonroscoe.com/ns/gufo/xml#. vcard:ExtensionXmlElement
+#   subclasses xml1:Element. The XML property is text that is interpreted
+#   as that element. It is not an xml1:Document and not a subclass of
+#   xml1:Element. One owner axiom would be false of a subclass of the
+#   property: an element is a functional complex, and a property occurrence
+#   is an intrinsic mode.
+# T2. RFC 2119, March 1997, versus requirement-levels modeled as
+#   BCP 14 (RFC 2119 as clarified by RFC 8174). Citation only.
+#   ontology/references.ttl holds the record. This module does not import
+#   the requirement-level vocabulary.
+# T4, citation, no import, no class of the cited work:
+#   RFC 2045, RFC 2046, RFC 2739, RFC 3966, RFC 4122, RFC 4288 (BCP 13),
+#   RFC 5322, RFC 5545, RFC 5546, RFC 5870, RFC 6351,
+#   CCITT Recommendation X.520 (1988), IEEE 754-2008,
+#   ISO 8601:2000, ISO 8601:2004, ISO/IEC 10646 (named by the RFC 3629 title),
+#   and http://gmpg.org/xfn/11.
+#   Obsoleted RFC 2425, RFC 2426, and RFC 4770 are informative.
+#   RFC 6868, RFC 9554, and RFC 9555 update this memo and are not this edition.
+#   Individuals are in ontology/references.ttl.
+# IETF errata are not markup:Erratum. Verified errata 3086, 3136, 3377, and
+# 3484 are incorporated as noted on the classes and on the recorded leaves.
+# Reported errata are not in force. Rejected errata are not applied.
+
+<https://hiltonroscoe.com/ns/gufo/vcard/card#> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/vcard#> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/uri#> ,
+                <https://hiltonroscoe.com/ns/gufo/abnf#language> ,
+                <https://hiltonroscoe.com/ns/gufo/bcp47#grammar> ,
+                <https://hiltonroscoe.com/ns/gufo/utf8#well-formedness> ,
+                <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    dc:title "gUFO-vCard card module"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    rdfs:comment "Phase 2. RFC 6350, August 2011. Classes of a vCard, its properties, its parameters, and its values. Reference rows are the comment above this ontology. Particular, then stereotype, is named on each class."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+
+vcard:hasProperty a owl:ObjectProperty ;
+    rdfs:label "has property"@en ;
+    skos:definition "Relates a vCard to a property occurrence that inheres in it."@en ;
+    rdfs:domain vcard:VCard ;
+    rdfs:range vcard:PropertyOccurrence .
+
+vcard:hasDataValue a owl:ObjectProperty ;
+    rdfs:label "has data value"@en ;
+    skos:definition "Relates a property occurrence to an inline value or to an identifier that is its value."@en ;
+    rdfs:domain vcard:PropertyOccurrence ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( vcard:DataValue uri:URI bcp47:LanguageTag ) ] .
+
+vcard:hasLanguageTag a owl:ObjectProperty ;
+    rdfs:label "has language tag"@en ;
+    skos:definition "Relates a property occurrence to the language tag that is its value."@en ;
+    rdfs:subPropertyOf vcard:hasDataValue ;
+    rdfs:range bcp47:LanguageTag ;
+    cov:clauseNumber "4.8" .
+
+vcard:hasReference a owl:ObjectProperty ;
+    rdfs:label "has reference"@en ;
+    skos:definition "Relates a property occurrence to the URI that identifies the resource it denotes."@en ;
+    rdfs:domain vcard:PropertyOccurrence ;
+    rdfs:range uri:URI .
+
+vcard:denotes a owl:ObjectProperty ;
+    rdfs:label "denotes"@en ;
+    skos:definition "Relates a property occurrence to the resource its URI identifies. The resource is not the URI."@en ;
+    rdfs:domain vcard:PropertyOccurrence ;
+    rdfs:range vcard:ExternalResource .
+
+vcard:hasParameter a owl:ObjectProperty ;
+    rdfs:label "has parameter"@en ;
+    skos:definition "Relates a property occurrence to a parameter occurrence that qualifies it."@en ;
+    rdfs:domain vcard:PropertyOccurrence ;
+    rdfs:range vcard:ParameterOccurrence .
+
+vcard:hasParameterValue a owl:ObjectProperty ;
+    rdfs:label "has parameter value"@en ;
+    skos:definition "Relates a parameter occurrence to the value it carries."@en ;
+    rdfs:domain vcard:ParameterOccurrence .
+
+vcard:hasInterpretedElement a owl:ObjectProperty ;
+    rdfs:label "has interpreted element"@en ;
+    skos:definition "Relates an XML property to the element its text is interpreted as."@en ;
+    rdfs:domain vcard:XmlProperty ;
+    rdfs:range vcard:ExtensionXmlElement .
+
+vcard:hasXmlNamespace a owl:ObjectProperty ;
+    rdfs:label "has XML namespace"@en ;
+    skos:definition "Relates an extension element to the namespace its xmlns declaration names."@en ;
+    rdfs:domain vcard:ExtensionXmlElement ;
+    rdfs:range vcard:XmlNamespace .
+
+vcard:hasProduction a owl:ObjectProperty ;
+    rdfs:label "has production"@en ;
+    skos:definition "Relates the vCard language to a production of its grammar. The production is an ABNF rule. The relation is not abnf:hasRule, whose domain is the metalanguage."@en ;
+    rdfs:domain vcard:VCardFormat ;
+    rdfs:range abnf:Rule .
+
+vcard:hasGroup a owl:ObjectProperty ;
+    rdfs:label "has group"@en ;
+    skos:definition "Relates a property occurrence to the syntactic group name written before it."@en ;
+    rdfs:domain vcard:PropertyOccurrence ;
+    rdfs:range vcard:PropertyGroup .
+
+vcard:encodedAs a owl:ObjectProperty ;
+    rdfs:label "encoded as"@en ;
+    skos:definition "Relates a vCard stream to the UTF-8 sequence that encodes it."@en ;
+    rdfs:domain vcard:VCardStream ;
+    rdfs:range utf8:WellFormedUtf8Sequence ;
+    cov:clauseNumber "3.1" .
+
+vcard:hasCard a owl:ObjectProperty ;
+    rdfs:label "has card"@en ;
+    skos:definition "Relates a vCard stream to a vCard it contains."@en ;
+    rdfs:domain vcard:VCardStream ;
+    rdfs:range vcard:VCard .
+
+vcard:identifiedBy a owl:ObjectProperty ;
+    rdfs:label "identified by"@en ;
+    skos:definition "Relates a resource to the URI that identifies it."@en ;
+    rdfs:domain vcard:ExternalResource ;
+    rdfs:range uri:URI .
+
+vcard:integerValue a owl:DatatypeProperty ;
+    rdfs:label "integer value"@en ;
+    skos:definition "Relates an integer value to its number."@en ;
+    rdfs:domain vcard:IntegerValue ;
+    rdfs:range xsd:integer .
+
+vcard:preferenceRank a owl:DatatypeProperty ;
+    rdfs:label "preference rank"@en ;
+    skos:definition "Relates a preference parameter to an integer from 1 to 100."@en ;
+    rdfs:domain vcard:PrefParameter ;
+    rdfs:range [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions (
+        [ xsd:minInclusive "1"^^xsd:integer ]
+        [ xsd:maxInclusive "100"^^xsd:integer ] ) ] .
+
+vcard:hasPidSource a owl:DatatypeProperty ;
+    rdfs:label "has PID source"@en ;
+    skos:definition "Relates a client PID map to its positive source number."@en ;
+    rdfs:domain vcard:ClientPidMap ;
+    rdfs:range [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions (
+        [ xsd:minInclusive "1"^^xsd:integer ] ) ] .
+
+vcard:VCardFormat a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "vCard format"@en ;
+    skos:definition "The formal language of vCard content lines stated by RFC 6350."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The language is not the publication and not the ABNF metalanguage."@en ;
+    owl:disjointWith markup:NormativePublication , vcard:VCard , vcard:VCardStream , vcard:PropertyOccurrence , vcard:ParameterOccurrence , vcard:DataValue , vcard:ExternalResource .
+
+vcard:VCard a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "vCard"@en ;
+    skos:definition "One vCard component: the contact properties about one entity."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex of property occurrences. Not the octet stream and not the publication."@en ;
+    cov:clauseNumber "3" ;
+    owl:disjointWith vcard:PropertyOccurrence , vcard:ParameterOccurrence , vcard:DataValue , vcard:ExternalResource , vcard:VCardStream .
+
+vcard:VCardStream a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ,
+        [ a owl:Restriction ; owl:onProperty vcard:encodedAs ; owl:someValuesFrom utf8:WellFormedUtf8Sequence ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasCard ; owl:someValuesFrom vcard:VCard ] ;
+    rdfs:label "vCard stream"@en ;
+    skos:definition "The stream of one or more vCard components, encoded as UTF-8 and not as another charset."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The stream is a functional complex. The encoding is a separate abstract sequence."@en ;
+    cov:clauseNumber "3.1" .
+
+vcard:PropertyOccurrence a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ,
+        [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:someValuesFrom vcard:VCard ] ;
+    rdfs:label "property occurrence"@en ;
+    skos:definition "One instance of a vCard property, a mode that inheres in one vCard."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. Not an XML element and not the vCard it qualifies."@en ;
+    owl:disjointWith xml1:Element , uri:URI , vcard:DataValue , vcard:ParameterOccurrence .
+
+vcard:Property a owl:Class , gufo:Type ;
+    gufo:categorizes vcard:PropertyOccurrence ;
+    rdfs:label "property"@en ;
+    skos:definition "The higher-order type of vCard properties. Each property specializes property occurrence."@en ;
+    rdfs:comment "Powertype. Stereotype: gufo:Type only. Not an endurant stereotype. The subject of categorizes is this type, and each property class is an instance of it."@en .
+
+vcard:ParameterOccurrence a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ,
+        [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:someValuesFrom vcard:PropertyOccurrence ] ;
+    rdfs:label "parameter occurrence"@en ;
+    skos:definition "One instance of a parameter, a mode that inheres in one property occurrence."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. A parameter qualifies a property. It does not inhere in the vCard directly."@en .
+
+vcard:Parameter a owl:Class , gufo:Type ;
+    gufo:categorizes vcard:ParameterOccurrence ;
+    rdfs:label "parameter"@en ;
+    skos:definition "The higher-order type of vCard parameters. Each parameter specializes parameter occurrence."@en ;
+    rdfs:comment "Powertype. Stereotype: gufo:Type only. Not an endurant stereotype."@en .
+
+vcard:DataValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "data value"@en ;
+    skos:definition "An inline value of a vCard property. A URI and the resource it identifies are not this class."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Verified erratum 3377: a component value is defined on the same footing as text and is a data value."@en ;
+    cov:clauseNumber "4" ;
+    owl:disjointWith vcard:VCard , uri:URI , xml1:Element , vcard:ExternalResource .
+
+vcard:ExternalResource a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ,
+        [ a owl:Restriction ; owl:onProperty vcard:identifiedBy ; owl:someValuesFrom uri:URI ] ;
+    rdfs:label "external resource"@en ;
+    skos:definition "The resource a URI value denotes. The resource is not the URI that identifies it."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Not a subclass of uri:URI. The identifier and the resource are different."@en ;
+    cov:clauseNumber "4.2" ;
+    owl:disjointWith uri:URI .
+
+vcard:XmlNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XML namespace"@en ;
+    skos:definition "The namespace an extension element declares for itself."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+vcard:ExtensionXmlElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasXmlNamespace ; owl:someValuesFrom vcard:XmlNamespace ] ;
+    rdfs:label "extension XML element"@en ;
+    skos:definition "The one element an XML property is interpreted as. Its namespace is declared and is not the vCard 4 namespace."@en ;
+    rdfs:comment "Particular: object, through xml1:Element. Stereotype: gufo:SubKind. Narrowing of xml1:Element. Not a document, and not the property whose text spells it."@en ;
+    cov:clauseNumber "6.1.5" ;
+    owl:disjointWith [ a owl:Restriction ; owl:onProperty vcard:hasXmlNamespace ; owl:hasValue vcard:vcard4Namespace ] .
+
+vcard:vcard4Namespace a vcard:XmlNamespace ;
+    rdfs:label "vCard 4 namespace"@en ;
+    skos:definition "The namespace urn:ietf:params:xml:ns:vcard-4.0, which an extension element does not use."@en .
+
+vcard:PropertyGroup a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "property group"@en ;
+    skos:definition "The syntactic group name that may precede a property name. The name has no other significance."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The group is a name, not an object."@en .
+
+vcard:IndividualCard a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf vcard:VCard ;
+    rdfs:label "individual card"@en ;
+    skos:definition "A vCard whose kind is an individual."@en ;
+    rdfs:comment "Particular: object, through vcard:VCard. Stereotype: gufo:SubKind. A missing KIND is read as this kind. That default is not an axiom that every vCard is an individual card."@en .
+
+vcard:GroupCard a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf vcard:VCard ;
+    rdfs:label "group card"@en ;
+    skos:definition "A vCard whose kind is a group of members."@en ;
+    rdfs:comment "Particular: object, through vcard:VCard. Stereotype: gufo:SubKind. A member property is borne only by a group card."@en .
+
+vcard:OrganizationCard a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf vcard:VCard ;
+    rdfs:label "organization card"@en ;
+    skos:definition "A vCard whose kind is an organization. It has no member property."@en ;
+    rdfs:comment "Particular: object, through vcard:VCard. Stereotype: gufo:SubKind. An organization card is disjoint from a card that has a member. A new kind's registration document is not this class."@en ;
+    owl:disjointWith vcard:IndividualCard , vcard:GroupCard ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:someValuesFrom vcard:Member ] .
+
+vcard:IndividualCard owl:disjointWith vcard:GroupCard .
+
+vcard:ExperimentalName a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ;
+    rdfs:label "experimental name"@en ;
+    skos:definition "A property whose name is an x-name, reserved for experimental use."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.10" .
+
+vcard:IanaRegisteredName a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ;
+    rdfs:label "IANA-registered name"@en ;
+    skos:definition "A property whose name is an iana-token registered after this memo."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. The token is not a closed enumeration."@en ;
+    cov:clauseNumber "6.10" .
+
+vcard:TextValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DataValue ;
+    rdfs:label "text value"@en ;
+    skos:definition "A single text value of a property."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The backslash encoding of a line break is recorded on section 4.1."@en .
+
+vcard:TextList a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DataValue ;
+    rdfs:label "text list"@en ;
+    skos:definition "A list of text values carried as one property value."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The comma encoding of the list is a character constraint recorded on section 3.4."@en .
+
+vcard:ComponentValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DataValue ;
+    rdfs:label "component value"@en ;
+    skos:definition "One component of a structured value, on the same footing as a text value."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Verified erratum 3377."@en .
+
+vcard:StructuredTextValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:ComponentValue ;
+    rdfs:label "structured text value"@en ;
+    skos:definition "A value made of ordered components."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Component order is a character encoding where a section records it."@en .
+
+vcard:DateAndOrTimeValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DataValue ;
+    rdfs:label "date-and-or-time value"@en ;
+    skos:definition "A date, a time, or a date-time. The lexical form is the ISO 8601 basic format."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The basic-format profile is recorded on section 4.3."@en .
+
+vcard:DateValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DateAndOrTimeValue ;
+    rdfs:label "date value"@en ;
+    skos:definition "A date in the basic format, including the reduced forms this memo allows."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+vcard:TimeValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DateAndOrTimeValue ;
+    rdfs:label "time value"@en ;
+    skos:definition "A time of day in the basic format."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+vcard:DateTimeValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DateAndOrTimeValue ;
+    rdfs:label "date-time value"@en ;
+    skos:definition "A date and a time together in the basic format."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+vcard:TimestampValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DateTimeValue ;
+    rdfs:label "timestamp value"@en ;
+    skos:definition "A date-time used as a timestamp."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+vcard:BooleanValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DataValue ;
+    owl:oneOf ( vcard:trueValue vcard:falseValue ) ;
+    rdfs:label "Boolean value"@en ;
+    skos:definition "The Boolean value true or the Boolean value false."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The two tokens are the closed set."@en ;
+    cov:clauseNumber "4.4" .
+
+vcard:trueValue a vcard:BooleanValue ;
+    rdfs:label "true"@en .
+
+vcard:falseValue a vcard:BooleanValue ;
+    rdfs:label "false"@en .
+
+vcard:IntegerValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DataValue ,
+        [ a owl:Restriction ; owl:onProperty vcard:integerValue ; owl:someValuesFrom xsd:integer ] ;
+    rdfs:label "integer value"@en ;
+    skos:definition "An integer value."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "4.5" .
+
+vcard:FloatValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DataValue ;
+    rdfs:label "float value"@en ;
+    skos:definition "A floating-point value. The binary64 precision floor is not a datatype facet."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Section 4.6 records the precision floor."@en .
+
+vcard:UtcOffsetValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:DataValue ;
+    rdfs:label "UTC offset value"@en ;
+    skos:definition "A UTC offset. The basic format of the offset is a character profile."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Section 4.7 records the profile."@en .
+
+vcard:KindValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf vcard:TextValue ;
+    rdfs:label "kind value"@en ;
+    skos:definition "A text token that classifies the kind of a vCard. The defined tokens do not close the set."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. iana-token and x-name remain open."@en .
+
+vcard:individualKind a vcard:KindValue ; rdfs:label "individual"@en .
+vcard:groupKind a vcard:KindValue ; rdfs:label "group"@en .
+vcard:organizationKind a vcard:KindValue ; rdfs:label "org"@en .
+vcard:locationKind a vcard:KindValue ; rdfs:label "location"@en .
+
+[] a owl:AllDifferent ;
+    owl:members ( vcard:individualKind vcard:groupKind vcard:organizationKind vcard:locationKind ) .
+
+vcard:componentMarker a vcard:TextValue ;
+    rdfs:label "VCARD"@en ;
+    skos:definition "The component token carried by BEGIN and by END."@en .
+
+vcard:versionFour a vcard:TextValue ;
+    rdfs:label "4.0"@en ;
+    skos:definition "The version value that corresponds to this specification."@en .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( vcard:TextValue vcard:TextList vcard:ComponentValue vcard:DateAndOrTimeValue vcard:BooleanValue vcard:IntegerValue vcard:FloatValue vcard:UtcOffsetValue ) .
+
+vcard:Begin a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:hasValue vcard:componentMarker ] ;
+    rdfs:label "begin"@en ;
+    skos:definition "The property that opens a vCard component."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.1.1" .
+
+vcard:End a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:hasValue vcard:componentMarker ] ;
+    rdfs:label "end"@en ;
+    skos:definition "The property that closes a vCard component."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.1.2" .
+
+vcard:Source a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasReference ; owl:someValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:denotes ; owl:someValuesFrom vcard:ExternalResource ] ;
+    rdfs:label "source"@en ;
+    skos:definition "The property that cites a directory from which the vCard data was drawn."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.1.3" .
+
+vcard:KindProperty a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:KindValue ] ;
+    rdfs:label "kind"@en ;
+    skos:definition "The property that classifies a vCard as an individual, a group, an organization, a location, or an extended kind."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.1.4" .
+
+vcard:XmlProperty a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:TextValue ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasInterpretedElement ; owl:someValuesFrom vcard:ExtensionXmlElement ] ;
+    rdfs:label "xml"@en ;
+    skos:definition "The property whose text is read as one XML element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.1.5" .
+
+vcard:FormattedName a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:TextValue ] ;
+    rdfs:label "formatted name"@en ;
+    skos:definition "The property that carries the formatted name of the entity the vCard is about."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.2.1" .
+
+vcard:Name a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:StructuredTextValue ] ;
+    rdfs:label "name"@en ;
+    skos:definition "The property that carries the structured personal name."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.2.2" .
+
+vcard:Nickname a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:TextList ] ;
+    rdfs:label "nickname"@en ;
+    skos:definition "The property that carries one or more nicknames."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.2.3" .
+
+vcard:Photo a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasReference ; owl:someValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:denotes ; owl:someValuesFrom vcard:ExternalResource ] ;
+    rdfs:label "photo"@en ;
+    skos:definition "The property that denotes a photograph of the entity."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.2.4" .
+
+vcard:Birthday a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( vcard:DateAndOrTimeValue vcard:TextValue ) ] ] ;
+    rdfs:label "birthday"@en ;
+    skos:definition "The property that carries the birthday of the entity."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.2.5" .
+
+vcard:Anniversary a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( vcard:DateAndOrTimeValue vcard:TextValue ) ] ] ;
+    rdfs:label "anniversary"@en ;
+    skos:definition "The property that carries an anniversary associated with the entity."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. Verified erratum 3086: a language parameter is permitted, and this class does not forbid one. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.2.6" .
+
+vcard:Gender a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:StructuredTextValue ] ;
+    rdfs:label "gender"@en ;
+    skos:definition "The property that carries the sex component and the gender-identity component."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.2.7" .
+
+vcard:Address a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:StructuredTextValue ] ;
+    rdfs:label "address"@en ;
+    skos:definition "The property that carries a structured delivery address."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.3.1" .
+
+vcard:Telephone a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( vcard:TextValue uri:URI ) ] ] ;
+    rdfs:label "telephone"@en ;
+    skos:definition "The property that carries a telephone number as text or as a URI."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.4.1" .
+
+vcard:Email a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:TextValue ] ;
+    rdfs:label "email"@en ;
+    skos:definition "The property that carries an email address as text."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.4.2" .
+
+vcard:InstantMessaging a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasReference ; owl:someValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:denotes ; owl:someValuesFrom vcard:ExternalResource ] ;
+    rdfs:label "instant messaging"@en ;
+    skos:definition "The property that denotes an instant-messaging address."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.4.3" .
+
+vcard:Language a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom bcp47:LanguageTag ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasLanguageTag ; owl:someValuesFrom bcp47:LanguageTag ] ;
+    rdfs:label "language"@en ;
+    skos:definition "The property that carries a language the entity uses."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.4.4" .
+
+vcard:TimeZone a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( vcard:TextValue uri:URI vcard:UtcOffsetValue ) ] ] ;
+    rdfs:label "time zone"@en ;
+    skos:definition "The property that carries a time zone as text, a URI, or a UTC offset."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.5.1" .
+
+vcard:Geo a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasReference ; owl:someValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:denotes ; owl:someValuesFrom vcard:ExternalResource ] ;
+    rdfs:label "geo"@en ;
+    skos:definition "The property that denotes a geographic position."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.5.2" .
+
+vcard:Title a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:TextValue ] ;
+    rdfs:label "title"@en ;
+    skos:definition "The property that carries a job title."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.6.1" .
+
+vcard:Role a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:TextValue ] ;
+    rdfs:label "role"@en ;
+    skos:definition "The property that carries a function or part played by the entity."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.6.2" .
+
+vcard:Logo a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasReference ; owl:someValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:denotes ; owl:someValuesFrom vcard:ExternalResource ] ;
+    rdfs:label "logo"@en ;
+    skos:definition "The property that denotes a graphic image of a logo."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.6.3" .
+
+vcard:OrganizationName a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:StructuredTextValue ] ;
+    rdfs:label "organization name"@en ;
+    skos:definition "The property that carries a structured organization name."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.6.4" .
+
+vcard:Member a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasReference ; owl:someValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:denotes ; owl:someValuesFrom vcard:ExternalResource ] ,
+        [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:allValuesFrom vcard:GroupCard ] ;
+    rdfs:label "member"@en ;
+    skos:definition "The property that denotes a member of the group this vCard describes."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.6.5" .
+
+vcard:Related a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( uri:URI vcard:TextValue ) ] ] ;
+    rdfs:label "related"@en ;
+    skos:definition "The property that names another entity related to this one, by a URI or by text."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.6.6" .
+
+vcard:Categories a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:TextList ] ;
+    rdfs:label "categories"@en ;
+    skos:definition "The property that carries a list of category labels."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.7.1" .
+
+vcard:Note a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:TextValue ] ;
+    rdfs:label "note"@en ;
+    skos:definition "The property that carries a supplemental comment."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.7.2" .
+
+vcard:ProductIdentifier a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:TextValue ] ;
+    rdfs:label "product identifier"@en ;
+    skos:definition "The property that carries an identifier of the product that created the vCard."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.7.3" .
+
+vcard:Revision a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:TimestampValue ] ;
+    rdfs:label "revision"@en ;
+    skos:definition "The property that carries the revision timestamp of this vCard."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.7.4" .
+
+vcard:Sound a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasReference ; owl:someValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:denotes ; owl:someValuesFrom vcard:ExternalResource ] ;
+    rdfs:label "sound"@en ;
+    skos:definition "The property that denotes a digital sound."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.7.5" .
+
+vcard:Uid a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( uri:URI vcard:TextValue ) ] ] ;
+    rdfs:label "uid"@en ;
+    skos:definition "The property that carries a globally unique identifier of this vCard."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.7.6" .
+
+vcard:ClientPidMap a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom vcard:StructuredTextValue ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasPidSource ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions ( [ xsd:minInclusive "1"^^xsd:integer ] ) ] ] ;
+    rdfs:label "client PID map"@en ;
+    skos:definition "The property that pairs a positive client PID source with a URI."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.7.7" .
+
+vcard:Url a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasReference ; owl:someValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:denotes ; owl:someValuesFrom vcard:ExternalResource ] ;
+    rdfs:label "url"@en ;
+    skos:definition "The property that denotes a web page associated with the entity."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.7.8" .
+
+vcard:Version a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:hasValue vcard:versionFour ] ;
+    rdfs:label "version"@en ;
+    skos:definition "The property that carries the vCard version. For this specification the value is 4.0."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind. A PID parameter does not inhere in this property."@en ;
+    cov:clauseNumber "6.7.9" .
+
+vcard:Key a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( uri:URI vcard:TextValue ) ] ] ;
+    rdfs:label "key"@en ;
+    skos:definition "The property that carries a public key or authentication certificate, as a URI or as text."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.8.1" .
+
+vcard:FreeBusyUrl a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasReference ; owl:someValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:denotes ; owl:someValuesFrom vcard:ExternalResource ] ;
+    rdfs:label "free-busy URL"@en ;
+    skos:definition "The property that denotes a free/busy time URL."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.9.1" .
+
+vcard:CalendarAddressUri a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasReference ; owl:someValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:denotes ; owl:someValuesFrom vcard:ExternalResource ] ;
+    rdfs:label "calendar address URI"@en ;
+    skos:definition "The property that denotes a calendar user address."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.9.2" .
+
+vcard:CalendarUri a owl:Class , gufo:SubKind , vcard:Property ;
+    rdfs:subClassOf vcard:PropertyOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasDataValue ; owl:allValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasReference ; owl:someValuesFrom uri:URI ] ,
+        [ a owl:Restriction ; owl:onProperty vcard:denotes ; owl:someValuesFrom vcard:ExternalResource ] ;
+    rdfs:label "calendar URI"@en ;
+    skos:definition "The property that denotes a calendar."@en ;
+    rdfs:comment "Particular: intrinsic mode, through property occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "6.9.3" .
+
+vcard:VCard rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:Begin ] ,
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:End ] ,
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:KindProperty ] ,
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:FormattedName ] ,
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:Name ] ,
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:Birthday ] ,
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:Anniversary ] ,
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:Gender ] ,
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:ProductIdentifier ] ,
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:Revision ] ,
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:Uid ] ,
+    [ a owl:Restriction ; owl:onProperty vcard:hasProperty ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass vcard:Version ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( vcard:Begin vcard:End vcard:Source vcard:KindProperty vcard:XmlProperty vcard:FormattedName vcard:Name vcard:Nickname vcard:Photo vcard:Birthday vcard:Anniversary vcard:Gender vcard:Address vcard:Telephone vcard:Email vcard:InstantMessaging vcard:Language vcard:TimeZone vcard:Geo vcard:Title vcard:Role vcard:Logo vcard:OrganizationName vcard:Member vcard:Related vcard:Categories vcard:Note vcard:ProductIdentifier vcard:Revision vcard:Sound vcard:Uid vcard:ClientPidMap vcard:Url vcard:Version vcard:Key vcard:FreeBusyUrl vcard:CalendarAddressUri vcard:CalendarUri vcard:ExperimentalName vcard:IanaRegisteredName ) .
+
+vcard:LanguageParameter a owl:Class , gufo:SubKind , vcard:Parameter ;
+    rdfs:subClassOf vcard:ParameterOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:hasParameterValue ; owl:allValuesFrom bcp47:LanguageTag ] ;
+    rdfs:label "language parameter"@en ;
+    skos:definition "The parameter that names the language of a property value."@en ;
+    rdfs:comment "Particular: intrinsic mode, through parameter occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "5.1"  .
+
+vcard:ValueParameter a owl:Class , gufo:SubKind , vcard:Parameter ;
+    rdfs:subClassOf vcard:ParameterOccurrence ;
+    rdfs:label "value parameter"@en ;
+    skos:definition "The parameter that names the value type of a property."@en ;
+    rdfs:comment "Particular: intrinsic mode, through parameter occurrence. Stereotype: gufo:SubKind."@en .
+vcard:PrefParameter a owl:Class , gufo:SubKind , vcard:Parameter ;
+    rdfs:subClassOf vcard:ParameterOccurrence ,
+        [ a owl:Restriction ; owl:onProperty vcard:preferenceRank ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions ( [ xsd:minInclusive "1"^^xsd:integer ] [ xsd:maxInclusive "100"^^xsd:integer ] ) ] ] ;
+    rdfs:label "preference parameter"@en ;
+    skos:definition "The parameter that ranks a property instance from 1 to 100."@en ;
+    rdfs:comment "Particular: intrinsic mode, through parameter occurrence. Stereotype: gufo:SubKind."@en .
+vcard:AltidParameter a owl:Class , gufo:SubKind , vcard:Parameter ;
+    rdfs:subClassOf vcard:ParameterOccurrence ;
+    rdfs:label "alternative-id parameter"@en ;
+    skos:definition "The parameter that groups alternative representations of one value."@en ;
+    rdfs:comment "Particular: intrinsic mode, through parameter occurrence. Stereotype: gufo:SubKind."@en .
+vcard:PidParameter a owl:Class , gufo:SubKind , vcard:Parameter ;
+    rdfs:subClassOf vcard:ParameterOccurrence ,
+        [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:allValuesFrom [ a owl:Class ; owl:complementOf [ a owl:Class ; owl:unionOf ( vcard:Begin vcard:End vcard:Version vcard:KindProperty vcard:Name vcard:Birthday vcard:Anniversary vcard:Gender vcard:ProductIdentifier vcard:Revision vcard:Uid vcard:ClientPidMap ) ] ] ] ;
+    rdfs:label "PID parameter"@en ;
+    skos:definition "The parameter that identifies a property instance for synchronization."@en ;
+    rdfs:comment "Particular: intrinsic mode, through parameter occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "5.5"  .
+
+vcard:TypeParameter a owl:Class , gufo:SubKind , vcard:Parameter ;
+    rdfs:subClassOf vcard:ParameterOccurrence ,
+        [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( vcard:FormattedName vcard:Nickname vcard:Photo vcard:Address vcard:Telephone vcard:Email vcard:InstantMessaging vcard:Language vcard:TimeZone vcard:Geo vcard:Title vcard:Role vcard:Logo vcard:OrganizationName vcard:Related vcard:Categories vcard:Note vcard:Sound vcard:Url vcard:Key vcard:FreeBusyUrl vcard:CalendarAddressUri vcard:CalendarUri ) ] ] ;
+    rdfs:label "type parameter"@en ;
+    skos:definition "The parameter that adds a type label to a property that defines one."@en ;
+    rdfs:comment "Particular: intrinsic mode, through parameter occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "5.6"  .
+
+vcard:MediaTypeParameter a owl:Class , gufo:SubKind , vcard:Parameter ;
+    rdfs:subClassOf vcard:ParameterOccurrence ;
+    rdfs:label "media-type parameter"@en ;
+    skos:definition "The parameter that names the media type of a URI value."@en ;
+    rdfs:comment "Particular: intrinsic mode, through parameter occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "5.7"  .
+
+vcard:CalscaleParameter a owl:Class , gufo:SubKind , vcard:Parameter ;
+    rdfs:subClassOf vcard:ParameterOccurrence ;
+    rdfs:label "calendar-scale parameter"@en ;
+    skos:definition "The parameter that names the calendar scale of a date or time value."@en ;
+    rdfs:comment "Particular: intrinsic mode, through parameter occurrence. Stereotype: gufo:SubKind."@en .
+vcard:SortAsParameter a owl:Class , gufo:SubKind , vcard:Parameter ;
+    rdfs:subClassOf vcard:ParameterOccurrence ;
+    rdfs:label "sort-as parameter"@en ;
+    skos:definition "The parameter that supplies sort keys for the components of a value."@en ;
+    rdfs:comment "Particular: intrinsic mode, through parameter occurrence. Stereotype: gufo:SubKind."@en .
+vcard:GeoParameter a owl:Class , gufo:SubKind , vcard:Parameter ;
+    rdfs:subClassOf vcard:ParameterOccurrence ;
+    rdfs:label "geo parameter"@en ;
+    skos:definition "The parameter that attaches a geographic URI to a property."@en ;
+    rdfs:comment "Particular: intrinsic mode, through parameter occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "5.10"  .
+
+vcard:TzParameter a owl:Class , gufo:SubKind , vcard:Parameter ;
+    rdfs:subClassOf vcard:ParameterOccurrence ;
+    rdfs:label "time-zone parameter"@en ;
+    skos:definition "The parameter that attaches a time-zone URI to a property."@en ;
+    rdfs:comment "Particular: intrinsic mode, through parameter occurrence. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "5.11"  .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( vcard:LanguageParameter vcard:ValueParameter vcard:PrefParameter vcard:AltidParameter vcard:PidParameter vcard:TypeParameter vcard:MediaTypeParameter vcard:CalscaleParameter vcard:SortAsParameter vcard:GeoParameter vcard:TzParameter ) .

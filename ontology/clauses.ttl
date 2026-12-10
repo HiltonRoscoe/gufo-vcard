@@ -1,0 +1,932 @@
+@prefix vcard: <https://hiltonroscoe.com/ns/gufo/vcard#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/vcard#clauses> a owl:Ontology ;
+    dc:title "gUFO-vCard clause manifest"@en ;
+    rdfs:comment "Clause enumeration for RFC 6350, August 2011. Appendices A through A.3 are included because the text extractor only sees numbered headings. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+vcard:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Conventions"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "vCard Format Specification"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Charset"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Line Delimiting and Folding"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-3-3 a cov:Clause ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "ABNF Format Definition"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-3-4 a cov:Clause ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "Property Value Escaping"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Property Value Data Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-1 a cov:Clause ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "TEXT"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-2 a cov:Clause ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "URI"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-3 a cov:Clause ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "DATE, TIME, DATE-TIME, DATE-AND-OR-TIME, and TIMESTAMP"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-3-1 a cov:Clause ;
+    cov:clauseNumber "4.3.1" ;
+    cov:clauseTitle "DATE"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-3-2 a cov:Clause ;
+    cov:clauseNumber "4.3.2" ;
+    cov:clauseTitle "TIME"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-3-3 a cov:Clause ;
+    cov:clauseNumber "4.3.3" ;
+    cov:clauseTitle "DATE-TIME"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-3-4 a cov:Clause ;
+    cov:clauseNumber "4.3.4" ;
+    cov:clauseTitle "DATE-AND-OR-TIME"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-3-5 a cov:Clause ;
+    cov:clauseNumber "4.3.5" ;
+    cov:clauseTitle "TIMESTAMP"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-4 a cov:Clause ;
+    cov:clauseNumber "4.4" ;
+    cov:clauseTitle "BOOLEAN"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-5 a cov:Clause ;
+    cov:clauseNumber "4.5" ;
+    cov:clauseTitle "INTEGER"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-6 a cov:Clause ;
+    cov:clauseNumber "4.6" ;
+    cov:clauseTitle "FLOAT"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-7 a cov:Clause ;
+    cov:clauseNumber "4.7" ;
+    cov:clauseTitle "UTC-OFFSET"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-4-8 a cov:Clause ;
+    cov:clauseNumber "4.8" ;
+    cov:clauseTitle "LANGUAGE-TAG"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Property Parameters"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5-1 a cov:Clause ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "LANGUAGE"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5-2 a cov:Clause ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "VALUE"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5-3 a cov:Clause ;
+    cov:clauseNumber "5.3" ;
+    cov:clauseTitle "PREF"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5-4 a cov:Clause ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "ALTID"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5-5 a cov:Clause ;
+    cov:clauseNumber "5.5" ;
+    cov:clauseTitle "PID"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5-6 a cov:Clause ;
+    cov:clauseNumber "5.6" ;
+    cov:clauseTitle "TYPE"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5-7 a cov:Clause ;
+    cov:clauseNumber "5.7" ;
+    cov:clauseTitle "MEDIATYPE"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5-8 a cov:Clause ;
+    cov:clauseNumber "5.8" ;
+    cov:clauseTitle "CALSCALE"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5-9 a cov:Clause ;
+    cov:clauseNumber "5.9" ;
+    cov:clauseTitle "SORT-AS"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5-10 a cov:Clause ;
+    cov:clauseNumber "5.10" ;
+    cov:clauseTitle "GEO"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-5-11 a cov:Clause ;
+    cov:clauseNumber "5.11" ;
+    cov:clauseTitle "TZ"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "vCard Properties"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-1 a cov:Clause ;
+    cov:clauseNumber "6.1" ;
+    cov:clauseTitle "General Properties"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-1-1 a cov:Clause ;
+    cov:clauseNumber "6.1.1" ;
+    cov:clauseTitle "BEGIN"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-1 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-1-2 a cov:Clause ;
+    cov:clauseNumber "6.1.2" ;
+    cov:clauseTitle "END"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-1 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-1-3 a cov:Clause ;
+    cov:clauseNumber "6.1.3" ;
+    cov:clauseTitle "SOURCE"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-1 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-1-4 a cov:Clause ;
+    cov:clauseNumber "6.1.4" ;
+    cov:clauseTitle "KIND"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-1 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-1-5 a cov:Clause ;
+    cov:clauseNumber "6.1.5" ;
+    cov:clauseTitle "XML"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-1 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-2 a cov:Clause ;
+    cov:clauseNumber "6.2" ;
+    cov:clauseTitle "Identification Properties"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-2-1 a cov:Clause ;
+    cov:clauseNumber "6.2.1" ;
+    cov:clauseTitle "FN"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-2-2 a cov:Clause ;
+    cov:clauseNumber "6.2.2" ;
+    cov:clauseTitle "N"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-2-3 a cov:Clause ;
+    cov:clauseNumber "6.2.3" ;
+    cov:clauseTitle "NICKNAME"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-2-4 a cov:Clause ;
+    cov:clauseNumber "6.2.4" ;
+    cov:clauseTitle "PHOTO"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-2-5 a cov:Clause ;
+    cov:clauseNumber "6.2.5" ;
+    cov:clauseTitle "BDAY"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-2-6 a cov:Clause ;
+    cov:clauseNumber "6.2.6" ;
+    cov:clauseTitle "ANNIVERSARY"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-2-7 a cov:Clause ;
+    cov:clauseNumber "6.2.7" ;
+    cov:clauseTitle "GENDER"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-3 a cov:Clause ;
+    cov:clauseNumber "6.3" ;
+    cov:clauseTitle "Delivery Addressing Properties"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-3-1 a cov:Clause ;
+    cov:clauseNumber "6.3.1" ;
+    cov:clauseTitle "ADR"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-4 a cov:Clause ;
+    cov:clauseNumber "6.4" ;
+    cov:clauseTitle "Communications Properties"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-4-1 a cov:Clause ;
+    cov:clauseNumber "6.4.1" ;
+    cov:clauseTitle "TEL"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-4-2 a cov:Clause ;
+    cov:clauseNumber "6.4.2" ;
+    cov:clauseTitle "EMAIL"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-4-3 a cov:Clause ;
+    cov:clauseNumber "6.4.3" ;
+    cov:clauseTitle "IMPP"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-4-4 a cov:Clause ;
+    cov:clauseNumber "6.4.4" ;
+    cov:clauseTitle "LANG"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-4 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-5 a cov:Clause ;
+    cov:clauseNumber "6.5" ;
+    cov:clauseTitle "Geographical Properties"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-5-1 a cov:Clause ;
+    cov:clauseNumber "6.5.1" ;
+    cov:clauseTitle "TZ"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-5-2 a cov:Clause ;
+    cov:clauseNumber "6.5.2" ;
+    cov:clauseTitle "GEO"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-5 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-6 a cov:Clause ;
+    cov:clauseNumber "6.6" ;
+    cov:clauseTitle "Organizational Properties"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-6-1 a cov:Clause ;
+    cov:clauseNumber "6.6.1" ;
+    cov:clauseTitle "TITLE"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-6-2 a cov:Clause ;
+    cov:clauseNumber "6.6.2" ;
+    cov:clauseTitle "ROLE"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-6-3 a cov:Clause ;
+    cov:clauseNumber "6.6.3" ;
+    cov:clauseTitle "LOGO"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-6-4 a cov:Clause ;
+    cov:clauseNumber "6.6.4" ;
+    cov:clauseTitle "ORG"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-6-5 a cov:Clause ;
+    cov:clauseNumber "6.6.5" ;
+    cov:clauseTitle "MEMBER"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-6-6 a cov:Clause ;
+    cov:clauseNumber "6.6.6" ;
+    cov:clauseTitle "RELATED"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-7 a cov:Clause ;
+    cov:clauseNumber "6.7" ;
+    cov:clauseTitle "Explanatory Properties"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-7-1 a cov:Clause ;
+    cov:clauseNumber "6.7.1" ;
+    cov:clauseTitle "CATEGORIES"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-7 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-7-2 a cov:Clause ;
+    cov:clauseNumber "6.7.2" ;
+    cov:clauseTitle "NOTE"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-7 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-7-3 a cov:Clause ;
+    cov:clauseNumber "6.7.3" ;
+    cov:clauseTitle "PRODID"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-7 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-7-4 a cov:Clause ;
+    cov:clauseNumber "6.7.4" ;
+    cov:clauseTitle "REV"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-7 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-7-5 a cov:Clause ;
+    cov:clauseNumber "6.7.5" ;
+    cov:clauseTitle "SOUND"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-7 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-7-6 a cov:Clause ;
+    cov:clauseNumber "6.7.6" ;
+    cov:clauseTitle "UID"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-7 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-7-7 a cov:Clause ;
+    cov:clauseNumber "6.7.7" ;
+    cov:clauseTitle "CLIENTPIDMAP"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-7 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-7-8 a cov:Clause ;
+    cov:clauseNumber "6.7.8" ;
+    cov:clauseTitle "URL"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-7 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-7-9 a cov:Clause ;
+    cov:clauseNumber "6.7.9" ;
+    cov:clauseTitle "VERSION"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-7 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-8 a cov:Clause ;
+    cov:clauseNumber "6.8" ;
+    cov:clauseTitle "Security Properties"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-8-1 a cov:Clause ;
+    cov:clauseNumber "6.8.1" ;
+    cov:clauseTitle "KEY"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-8 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-9 a cov:Clause ;
+    cov:clauseNumber "6.9" ;
+    cov:clauseTitle "Calendar Properties"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-9-1 a cov:Clause ;
+    cov:clauseNumber "6.9.1" ;
+    cov:clauseTitle "FBURL"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-9 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-9-2 a cov:Clause ;
+    cov:clauseNumber "6.9.2" ;
+    cov:clauseTitle "CALADRURI"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-9 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-9-3 a cov:Clause ;
+    cov:clauseNumber "6.9.3" ;
+    cov:clauseTitle "CALURI"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6-9 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-6-10 a cov:Clause ;
+    cov:clauseNumber "6.10" ;
+    cov:clauseTitle "Extended Properties and Parameters"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-6 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "Synchronization"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-7-1 a cov:Clause ;
+    cov:clauseNumber "7.1" ;
+    cov:clauseTitle "Mechanisms"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-7 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-7-1-1 a cov:Clause ;
+    cov:clauseNumber "7.1.1" ;
+    cov:clauseTitle "Matching vCard Instances"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-7-1 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-7-1-2 a cov:Clause ;
+    cov:clauseNumber "7.1.2" ;
+    cov:clauseTitle "Matching Property Instances"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-7-1 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-7-1-3 a cov:Clause ;
+    cov:clauseNumber "7.1.3" ;
+    cov:clauseTitle "PID Matching"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-7-1 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-7-2 a cov:Clause ;
+    cov:clauseNumber "7.2" ;
+    cov:clauseTitle "Example"@en ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause vcard:Clause-7 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-7-2-1 a cov:Clause ;
+    cov:clauseNumber "7.2.1" ;
+    cov:clauseTitle "Creation"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause vcard:Clause-7-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-7-2-2 a cov:Clause ;
+    cov:clauseNumber "7.2.2" ;
+    cov:clauseTitle "Initial Sharing"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause vcard:Clause-7-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-7-2-3 a cov:Clause ;
+    cov:clauseNumber "7.2.3" ;
+    cov:clauseTitle "Adding and Sharing a Property"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause vcard:Clause-7-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-7-2-4 a cov:Clause ;
+    cov:clauseNumber "7.2.4" ;
+    cov:clauseTitle "Simultaneous Editing"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause vcard:Clause-7-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-7-2-5 a cov:Clause ;
+    cov:clauseNumber "7.2.5" ;
+    cov:clauseTitle "Global Context Simplification"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause vcard:Clause-7-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ;
+    cov:clauseTitle "Example: Author's vCard"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10 a cov:Clause ;
+    cov:clauseNumber "10" ;
+    cov:clauseTitle "IANA Considerations"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-1 a cov:Clause ;
+    cov:clauseNumber "10.1" ;
+    cov:clauseTitle "Media Type Registration"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-2 a cov:Clause ;
+    cov:clauseNumber "10.2" ;
+    cov:clauseTitle "Registering New vCard Elements"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-2-1 a cov:Clause ;
+    cov:clauseNumber "10.2.1" ;
+    cov:clauseTitle "Registration Procedure"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-2-2 a cov:Clause ;
+    cov:clauseNumber "10.2.2" ;
+    cov:clauseTitle "Vendor Namespace"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-2-3 a cov:Clause ;
+    cov:clauseNumber "10.2.3" ;
+    cov:clauseTitle "Registration Template for Properties"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-2-4 a cov:Clause ;
+    cov:clauseNumber "10.2.4" ;
+    cov:clauseTitle "Registration Template for Parameters"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-2-5 a cov:Clause ;
+    cov:clauseNumber "10.2.5" ;
+    cov:clauseTitle "Registration Template for Value Data Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-2-6 a cov:Clause ;
+    cov:clauseNumber "10.2.6" ;
+    cov:clauseTitle "Registration Template for Values"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10-2 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-3 a cov:Clause ;
+    cov:clauseNumber "10.3" ;
+    cov:clauseTitle "Initial vCard Elements Registries"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-3-1 a cov:Clause ;
+    cov:clauseNumber "10.3.1" ;
+    cov:clauseTitle "Properties Registry"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-3-2 a cov:Clause ;
+    cov:clauseNumber "10.3.2" ;
+    cov:clauseTitle "Parameters Registry"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-3-3 a cov:Clause ;
+    cov:clauseNumber "10.3.3" ;
+    cov:clauseTitle "Value Data Types Registry"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-10-3-4 a cov:Clause ;
+    cov:clauseNumber "10.3.4" ;
+    cov:clauseTitle "Values Registries"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-10-3 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-11 a cov:Clause ;
+    cov:clauseNumber "11" ;
+    cov:clauseTitle "Acknowledgments"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-12 a cov:Clause ;
+    cov:clauseNumber "12" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-12-1 a cov:Clause ;
+    cov:clauseNumber "12.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause vcard:Clause-12 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-12-2 a cov:Clause ;
+    cov:clauseNumber "12.2" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause vcard:Clause-12 ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "Differences from RFCs 2425 and 2426"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-A-1 a cov:Clause ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseTitle "New Structure"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause vcard:Clause-A ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-A-2 a cov:Clause ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseTitle "Removed Features"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause vcard:Clause-A ;
+    cov:owningPhase "P2" .
+
+vcard:Clause-A-3 a cov:Clause ;
+    cov:clauseNumber "A.3" ;
+    cov:clauseTitle "New Properties and Parameters"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause vcard:Clause-A ;
+    cov:owningPhase "P2" .
